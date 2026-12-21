@@ -1,0 +1,9 @@
+project,variant,N,tile,min_t,binding,n_runs,repeat_mean_us,repeat_median_us,repeat_sd_us,repeat_cv_percent,repeat_min_us,repeat_max_us,matrix_median_us,matrix_n,matrix_minus_repeat_percent,verdict,thesis_quoted_us,thesis_source,verdict_vs_thesis
+FFTBench,r4/dit_fs_xs,4096,8,0,bound,30,190.04,189.75,3.53,1.86,184.38,196.95,,0,,no matrix row for this cell,,,no thesis value for this cell
+FFTBench,r4/dit_fs_xs,4096,8,0,unbound,30,188.17,187.66,3.94,2.1,181.53,195.25,,0,,no matrix row for this cell,,,no thesis value for this cell
+FFTBench,r4/dit_fs_xs,262144,8,0,bound,30,12567.57,12475.24,282.57,2.25,12423.44,13942.57,,0,,no matrix row for this cell,,,no thesis value for this cell
+FFTBench,r4/dit_fs_xs,262144,8,0,unbound,30,12467.83,12451.08,53.39,0.43,12419.77,12703.04,,0,,no matrix row for this cell,,,no thesis value for this cell
+FFTBench,r4/dit_fsm_xs,4096,8,0,bound,30,133.66,133.22,3.9,2.91,125.98,140.49,,0,,no matrix row for this cell,142.46,"Chapter 6, this work vs MindSpore (FFTBench, tile 8)",quoted above every repeat
+FFTBench,r4/dit_fsm_xs,4096,8,0,unbound,30,133.75,133.08,3.54,2.65,128.73,142.78,,0,,no matrix row for this cell,142.46,"Chapter 6, this work vs MindSpore (FFTBench, tile 8)",quoted differs from the repeat median
+FFTBench,r4/dit_fsm_xs,262144,8,0,bound,30,6892.41,6885.79,109.96,1.6,6667.03,7092.41,,0,,no matrix row for this cell,6884.78,"Chapter 6, this work vs MindSpore (FFTBench, tile 8)",quoted agrees within 1 sd
+FFTBench,r4/dit_fsm_xs,262144,8,0,unbound,30,6908.36,6897.09,113.37,1.64,6782.17,7331.9,,0,,no matrix row for this cell,6884.78,"Chapter 6, this work vs MindSpore (FFTBench, tile 8)",quoted agrees within 1 sd

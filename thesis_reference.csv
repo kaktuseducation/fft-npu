@@ -1,0 +1,7 @@
+project,variant,N,quoted_us,source
+FFTBench,r4/dit_fsm_xs,262144,6884.78,"Chapter 6, this work vs MindSpore (FFTBench, tile 8)"
+FFTBench,r4/dit_fsm_xs,4096,142.46,"Chapter 6, this work vs MindSpore (FFTBench, tile 8)"
+OddFFT,mix/frank_hi_psm_xs,100800,999.72,"Chapter 6, this work vs MindSpore (same cell as the matrix draw)"
+OddFFT,mix/frank_hi_psm_xs,100800,1036.84,"Chapter 6, this work vs SiP (the same length quoted again)"
+OddFFT,r7/sym_psm_xs,2401,105.40,"Chapter 6, this work vs SiP (best variant at N=2401)"
+OddFFT,r4/direct_psm_xs,4096,135.15,"Chapter 6, this work vs SiP (best configuration at N=4096)"
