@@ -1,0 +1,19 @@
+[INFO] ACL initialized, deviceId=0
+================================================================
+[BENCH ] impl=r7/rader_psm_xs  N=2401  tile=352  warmup=2  runs=3
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:2 stage(s)) — the trigonometry is outside the timing on both sides
+----------------------------------------------------------------
+[WARMUP] 1/2 done
+[WARMUP] 2/2 done
+[RUN   ] 1/3  npu_us=     75.80  cpu_us=     32.53  total_us=    108.33
+[RUN   ] 2/3  npu_us=     76.72  cpu_us=     32.36  total_us=    109.08
+[RUN   ] 3/3  npu_us=     87.01  cpu_us=     29.66  total_us=    116.67
+----------------------------------------------------------------
+NPU:   avg=79.84 us  min=75.80 us  max=87.01 us
+CPU:   avg=31.52 us  min=29.66 us  max=32.53 us
+Total: avg=111.36 us  min=108.33 us  max=116.67 us
+[RESULT] impl=r7/rader_psm_xs N=2401 tile=352 npu_us=79.84 cpu_us=31.52 total_us=111.36 min_us=108.33 max_us=116.67 stages_npu=2 stages_cpu=2
+================================================================
+[VERIFY] impl=r7/rader_psm_xs N=2401 tile=352 status=PASS mismatches=0/2401 err_ratio=0.000000 tol=1.0e-03 max_abs=1.907e-05 max_rel=1.787e-05
+[PLAN  ] stages_npu=2 stages_cpu=2 (the leading 2 stage(s) have t below the 32-byte DataCopy floor and run on the host)
+test pass

@@ -1,0 +1,23 @@
+[INFO] ACL initialized, deviceId=0
+================================================================
+[BENCH ] impl=mix/frank_hi_psm_xs  N=100800  tile=352  warmup=2  runs=3
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:3 stage(s)) — the trigonometry is outside the timing on both sides
+----------------------------------------------------------------
+[FRANK ] N=100800  stages=8  order=large-radix-first  host_prefix=3
+[FRANK ] plan: 7/sym 5/sym 5/sym 4/direct 4/direct 4/direct 3/sym 3/sym
+[FRANK ] predicted 12294.0 us  (launch=40.962 us/stage, data=0.000731 us/point/stage, host=0.03876 us/point/host-stage, 40-core fit)
+[FRANK ] coefficients MEASURED from output/matrix.csv; magnitude good to ~31% out of sample; no tile term; the stage ORDER above is forced by the caller, not chosen by the model (it would be right 71% of the time)
+[WARMUP] 1/2 done
+[WARMUP] 2/2 done
+[RUN   ] 1/3  npu_us=    215.64  cpu_us=    815.76  total_us=   1031.40
+[RUN   ] 2/3  npu_us=    209.47  cpu_us=    816.77  total_us=   1026.24
+[RUN   ] 3/3  npu_us=    215.24  cpu_us=    820.25  total_us=   1035.49
+----------------------------------------------------------------
+NPU:   avg=213.45 us  min=209.47 us  max=215.64 us
+CPU:   avg=817.60 us  min=815.76 us  max=820.25 us
+Total: avg=1031.05 us  min=1026.24 us  max=1035.49 us
+[RESULT] impl=mix/frank_hi_psm_xs N=100800 tile=352 npu_us=213.45 cpu_us=817.60 total_us=1031.05 min_us=1026.24 max_us=1035.49 stages_npu=5 stages_cpu=3
+================================================================
+[VERIFY] impl=mix/frank_hi_psm_xs N=100800 tile=352 status=PASS mismatches=0/100800 err_ratio=0.000000 tol=1.0e-03 max_abs=1.526e-04 max_rel=6.215e-05
+[PLAN  ] stages_npu=5 stages_cpu=3 (the leading 3 stage(s) have t below the 32-byte DataCopy floor and run on the host)
+test pass
