@@ -1,0 +1,30 @@
+# сборка, бинарники, артефакты компиляции CANN/AscendC
+build/
+out/
+bin/
+*.o
+*.a
+*.so
+*.run
+compiler_cache/
+kernel_meta/
+*.asc.*
+CMakeCache.txt
+CMakeFiles/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# IDE, ОС, логи
+.vscode/
+.idea/
+.DS_Store
+*.log
+logs/
+tmp/
+out_*/
