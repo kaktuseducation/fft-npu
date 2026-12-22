@@ -1,0 +1,33 @@
+[INFO] ACL initialized, deviceId=0
+================================================================
+[BENCH ] impl=r4/dit_fsm_xs  N=262144  tile=8  warmup=2  runs=10
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:2 stage(s)) — the trigonometry is outside the timing on both sides
+----------------------------------------------------------------
+[DIT4-PLAN] AIV cores=40, stages on NPU=7, launches=7 (one per stage), tile=64 elements
+[DIT4-PLAN]   stage quarter=16     tiles=4096   blockDim=40  tiles per core=103
+[DIT4-PLAN]   stage quarter=64     tiles=1024   blockDim=40  tiles per core=26
+[DIT4-PLAN]   stage quarter=256    tiles=1024   blockDim=40  tiles per core=26
+[DIT4-PLAN]   stage quarter=1024   tiles=1024   blockDim=40  tiles per core=26
+[DIT4-PLAN]   stage quarter=4096   tiles=1024   blockDim=40  tiles per core=26
+[DIT4-PLAN]   stage quarter=16384  tiles=1024   blockDim=40  tiles per core=26
+[DIT4-PLAN]   stage quarter=65536  tiles=1024   blockDim=40  tiles per core=26
+[WARMUP] 1/2 done
+[WARMUP] 2/2 done
+[RUN   ] 1/10  npu_us=    575.72  cpu_us=   6626.15  total_us=   7201.88
+[RUN   ] 2/10  npu_us=    577.38  cpu_us=   6519.35  total_us=   7096.73
+[RUN   ] 3/10  npu_us=    575.55  cpu_us=   6528.14  total_us=   7103.69
+[RUN   ] 4/10  npu_us=    578.69  cpu_us=   6553.50  total_us=   7132.19
+[RUN   ] 5/10  npu_us=    578.62  cpu_us=   6564.56  total_us=   7143.18
+[RUN   ] 6/10  npu_us=    579.79  cpu_us=   6670.56  total_us=   7250.36
+[RUN   ] 7/10  npu_us=    575.46  cpu_us=   6582.46  total_us=   7157.93
+[RUN   ] 8/10  npu_us=    574.82  cpu_us=   6539.89  total_us=   7114.71
+[RUN   ] 9/10  npu_us=    579.60  cpu_us=   6582.41  total_us=   7162.02
+[RUN   ] 10/10  npu_us=    572.89  cpu_us=   6659.42  total_us=   7232.31
+----------------------------------------------------------------
+NPU:   avg=576.86 us  min=572.89 us  max=579.79 us
+CPU:   avg=6582.65 us  min=6519.35 us  max=6670.56 us
+Total: avg=7159.50 us  min=7096.73 us  max=7250.36 us
+[RESULT] impl=r4/dit_fsm_xs N=262144 tile=8 npu_us=576.86 cpu_us=6582.65 total_us=7159.50 min_us=7096.73 max_us=7250.36 stages_npu=7 stages_cpu=2
+================================================================
+[VERIFY] impl=r4/dit_fsm_xs N=262144 tile=8 status=PASS mismatches=0/262144 err_ratio=0.000000 tol=1.0e-03 max_abs=2.940e-03 max_rel=9.406e-05
+test pass

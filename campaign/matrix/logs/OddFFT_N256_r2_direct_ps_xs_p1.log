@@ -1,0 +1,17 @@
+[INFO] ACL initialized, deviceId=0
+================================================================
+[BENCH ] impl=r2/direct_ps_xs  N=256  tile=352  warmup=2  runs=3
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:6 stage(s)) — the trigonometry is outside the timing on both sides
+----------------------------------------------------------------
+[WARMUP] 1/2 done
+[WARMUP] 2/2 done
+[RUN   ] 1/3  npu_us=    176.15  cpu_us=   6407.59  total_us=   6583.74
+[RUN   ] 2/3  npu_us=    112.50  cpu_us=   7268.60  total_us=   7381.10
+[RUN   ] 3/3  npu_us=    100.31  cpu_us=   6368.17  total_us=   6468.48
+----------------------------------------------------------------
+NPU:   avg=129.65 us  min=100.31 us  max=176.15 us
+CPU:   avg=6681.45 us  min=6368.17 us  max=7268.60 us
+Total: avg=6811.11 us  min=6468.48 us  max=7381.10 us
+[RESULT] impl=r2/direct_ps_xs N=256 tile=352 npu_us=129.65 cpu_us=6681.45 total_us=6811.11 min_us=6468.48 max_us=7381.10 stages_npu=2 stages_cpu=6
+================================================================
+[VERIFY] impl=r2/direct_ps_xs N=256 tile=352 status=NO_OUTPUT (output_x.bin not read) — the variant gave no result

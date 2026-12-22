@@ -1,0 +1,27 @@
+[INFO] ACL initialized, deviceId=0
+================================================================
+[BENCH ] impl=rad/rader_r4_psm_xs  N=1009  tile=352  warmup=2  runs=10
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:4 stage(s)) — the trigonometry is outside the timing on both sides
+----------------------------------------------------------------
+[RADER ] N=1009 (prime)  L=1008  M=2048  g=11  g^-1=367  inner radix=4  inner stages=6 (npu=2 cpu=4) x2 per call
+[WARMUP] 1/2 done
+[WARMUP] 2/2 done
+[RUN   ] 1/10  npu_us=    446.96  cpu_us=  12018.11  total_us=  12465.07
+[RUN   ] 2/10  npu_us=    609.94  cpu_us=  13430.24  total_us=  14040.19
+[RUN   ] 3/10  npu_us=    621.15  cpu_us=  11486.98  total_us=  12108.14
+[RUN   ] 4/10  npu_us=    543.30  cpu_us=  10833.18  total_us=  11376.48
+[RUN   ] 5/10  npu_us=    579.12  cpu_us=  11984.81  total_us=  12563.94
+[RUN   ] 6/10  npu_us=    853.89  cpu_us=  62945.04  total_us=  63798.93
+[RUN   ] 7/10  npu_us=    735.43  cpu_us=  10490.70  total_us=  11226.13
+[RUN   ] 8/10  npu_us=    606.35  cpu_us=  13111.45  total_us=  13717.81
+[RUN   ] 9/10  npu_us=    820.39  cpu_us=  65767.27  total_us=  66587.67
+[RUN   ] 10/10  npu_us=    832.00  cpu_us=  11904.35  total_us=  12736.35
+----------------------------------------------------------------
+NPU:   avg=664.86 us  min=446.96 us  max=853.89 us
+CPU:   avg=22397.21 us  min=10490.70 us  max=65767.27 us
+Total: avg=23062.07 us  min=11226.13 us  max=66587.67 us
+[RESULT] impl=rad/rader_r4_psm_xs N=1009 tile=352 npu_us=664.86 cpu_us=22397.21 total_us=23062.07 min_us=11226.13 max_us=66587.67 stages_npu=2 stages_cpu=4
+================================================================
+[VERIFY] impl=rad/rader_r4_psm_xs N=1009 tile=352 status=PASS mismatches=0/1009 err_ratio=0.000000 tol=1.0e-03 max_abs=1.562e-05 max_rel=1.049e-05
+[PLAN  ] stages_npu=2 stages_cpu=4 (the leading 4 stage(s) have t below the 32-byte DataCopy floor and run on the host)
+test pass

@@ -1,0 +1,7 @@
+[INFO] ACL initialized, deviceId=0
+================================================================
+[BENCH ] impl=rad/rader_r2_psm_xs  N=256  tile=352  warmup=2  runs=3
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:0 stage(s)) — the trigonometry is outside the timing on both sides
+----------------------------------------------------------------
+[ERROR ] Rader's algorithm needs a PRIME N; 256 is composite. Bluestein takes any N.
+[VERIFY] impl=rad/rader_r2_psm_xs N=256 tile=352 status=NO_OUTPUT (output_x.bin not read) — the variant gave no result

@@ -1,0 +1,19 @@
+[INFO] ACL initialized, deviceId=0
+================================================================
+[BENCH ] impl=r4/direct_psm_xs  N=4096  tile=8  warmup=2  runs=3
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:2 stage(s)) — the trigonometry is outside the timing on both sides
+----------------------------------------------------------------
+[WARMUP] 1/2 done
+[WARMUP] 2/2 done
+[RUN   ] 1/3  npu_us=    172.96  cpu_us=   5503.43  total_us=   5676.40
+[RUN   ] 2/3  npu_us=    235.47  cpu_us=   4632.71  total_us=   4868.18
+[RUN   ] 3/3  npu_us=    198.43  cpu_us=   4581.09  total_us=   4779.52
+----------------------------------------------------------------
+NPU:   avg=202.29 us  min=172.96 us  max=235.47 us
+CPU:   avg=4905.74 us  min=4581.09 us  max=5503.43 us
+Total: avg=5108.03 us  min=4779.52 us  max=5676.40 us
+[RESULT] impl=r4/direct_psm_xs N=4096 tile=8 npu_us=202.29 cpu_us=4905.74 total_us=5108.03 min_us=4779.52 max_us=5676.40 stages_npu=4 stages_cpu=2
+================================================================
+[VERIFY] impl=r4/direct_psm_xs N=4096 tile=8 status=PASS mismatches=0/4096 err_ratio=0.000000 tol=1.0e-03 max_abs=2.320e-05 max_rel=4.751e-06
+[PLAN  ] stages_npu=4 stages_cpu=2 (the leading 2 stage(s) have t below the 32-byte DataCopy floor and run on the host)
+test pass

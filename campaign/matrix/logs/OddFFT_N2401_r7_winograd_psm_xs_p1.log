@@ -1,0 +1,19 @@
+[INFO] ACL initialized, deviceId=0
+================================================================
+[BENCH ] impl=r7/winograd_psm_xs  N=2401  tile=352  warmup=2  runs=3
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:3 stage(s)) — the trigonometry is outside the timing on both sides
+----------------------------------------------------------------
+[WARMUP] 1/2 done
+[WARMUP] 2/2 done
+[RUN   ] 1/3  npu_us=     57.71  cpu_us=   5591.90  total_us=   5649.61
+[RUN   ] 2/3  npu_us=     56.40  cpu_us=   2644.75  total_us=   2701.15
+[RUN   ] 3/3  npu_us=     52.22  cpu_us=   2802.96  total_us=   2855.18
+----------------------------------------------------------------
+NPU:   avg=55.44 us  min=52.22 us  max=57.71 us
+CPU:   avg=3679.87 us  min=2644.75 us  max=5591.90 us
+Total: avg=3735.31 us  min=2701.15 us  max=5649.61 us
+[RESULT] impl=r7/winograd_psm_xs N=2401 tile=352 npu_us=55.44 cpu_us=3679.87 total_us=3735.31 min_us=2701.15 max_us=5649.61 stages_npu=1 stages_cpu=3
+================================================================
+[VERIFY] impl=r7/winograd_psm_xs N=2401 tile=352 status=PASS mismatches=0/2401 err_ratio=0.000000 tol=1.0e-03 max_abs=1.945e-05 max_rel=4.854e-06
+[PLAN  ] stages_npu=1 stages_cpu=3 (the leading 3 stage(s) have t below the 32-byte DataCopy floor and run on the host)
+test pass

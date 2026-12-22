@@ -1,0 +1,26 @@
+[INFO] ACL initialized, deviceId=0
+================================================================
+[BENCH ] impl=r3/direct_psm_xs  N=2187  tile=64  warmup=2  runs=10
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:4 stage(s)) — the trigonometry is outside the timing on both sides
+----------------------------------------------------------------
+[WARMUP] 1/2 done
+[WARMUP] 2/2 done
+[RUN   ] 1/10  npu_us=    112.09  cpu_us=   5986.52  total_us=   6098.61
+[RUN   ] 2/10  npu_us=    168.25  cpu_us=   6644.71  total_us=   6812.96
+[RUN   ] 3/10  npu_us=    138.18  cpu_us=   4679.39  total_us=   4817.57
+[RUN   ] 4/10  npu_us=    179.72  cpu_us=   5770.57  total_us=   5950.29
+[RUN   ] 5/10  npu_us=    104.56  cpu_us=   7130.15  total_us=   7234.71
+[RUN   ] 6/10  npu_us=     84.73  cpu_us=   4884.64  total_us=   4969.37
+[RUN   ] 7/10  npu_us=    105.71  cpu_us=  10116.73  total_us=  10222.44
+[RUN   ] 8/10  npu_us=     94.50  cpu_us=   5450.01  total_us=   5544.51
+[RUN   ] 9/10  npu_us=    107.43  cpu_us=   5538.72  total_us=   5646.15
+[RUN   ] 10/10  npu_us=     93.96  cpu_us=   7471.87  total_us=   7565.83
+----------------------------------------------------------------
+NPU:   avg=118.91 us  min=84.73 us  max=179.72 us
+CPU:   avg=6367.33 us  min=4679.39 us  max=10116.73 us
+Total: avg=6486.24 us  min=4817.57 us  max=10222.44 us
+[RESULT] impl=r3/direct_psm_xs N=2187 tile=64 npu_us=118.91 cpu_us=6367.33 total_us=6486.24 min_us=4817.57 max_us=10222.44 stages_npu=3 stages_cpu=4
+================================================================
+[VERIFY] impl=r3/direct_psm_xs N=2187 tile=64 status=PASS mismatches=0/2187 err_ratio=0.000000 tol=1.0e-03 max_abs=1.621e-05 max_rel=1.075e-05
+[PLAN  ] stages_npu=3 stages_cpu=4 (the leading 4 stage(s) have t below the 32-byte DataCopy floor and run on the host)
+test pass

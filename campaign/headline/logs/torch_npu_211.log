@@ -1,0 +1,30 @@
+/home/ma-user/anaconda3/envs/PyTorch-2.10.0/lib/python3.12/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.1.0 owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.10.0/lib/python3.12/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.1.0/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.10.0/lib/python3.12/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.1.0 owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.10.0/lib/python3.12/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.1.0/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+[W1222 11:18:24.439579291 NPUCachingAllocator.cpp:202] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+[INFO ] N=211 kind=complex64 device=npu:0 runs=10
+TN,211,400.24,193.47,206.77
+TN,211,360.33,190.28,170.05
+TN,211,352.61,189.33,163.28
+TN,211,352.94,188.97,163.97
+TN,211,347.64,188.01,159.63
+TN,211,345.51,187.09,158.42
+TN,211,348.55,187.29,161.26
+TN,211,348.23,189.59,158.64
+TN,211,348.83,188.88,159.95
+TN,211,346.33,185.42,160.91
+TNF,211,193.47,193.47,0.00
+TNF,211,190.28,190.28,0.00
+TNF,211,189.33,189.33,0.00
+TNF,211,188.97,188.97,0.00
+TNF,211,188.01,188.01,0.00
+TNF,211,187.09,187.09,0.00
+TNF,211,187.29,187.29,0.00
+TNF,211,189.59,189.59,0.00
+TNF,211,188.88,188.88,0.00
+TNF,211,185.42,185.42,0.00

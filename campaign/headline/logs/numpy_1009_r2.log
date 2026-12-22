@@ -1,0 +1,22 @@
+================================================================
+[BENCH ] impl=numpy/fft  N=1009  tile=0  warmup=5  runs=10
+[BENCH ] twiddles=internal (numpy) — baseline
+----------------------------------------------------------------
+[WARMUP] 5/5 done
+[RUN   ] 1/10  npu_us=      0.00  cpu_us=    162.99  total_us=    162.99
+[RUN   ] 2/10  npu_us=      0.00  cpu_us=    178.07  total_us=    178.07
+[RUN   ] 3/10  npu_us=      0.00  cpu_us=    171.77  total_us=    171.77
+[RUN   ] 4/10  npu_us=      0.00  cpu_us=    162.44  total_us=    162.44
+[RUN   ] 5/10  npu_us=      0.00  cpu_us=    161.65  total_us=    161.65
+[RUN   ] 6/10  npu_us=      0.00  cpu_us=    159.83  total_us=    159.83
+[RUN   ] 7/10  npu_us=      0.00  cpu_us=    160.44  total_us=    160.44
+[RUN   ] 8/10  npu_us=      0.00  cpu_us=    160.96  total_us=    160.96
+[RUN   ] 9/10  npu_us=      0.00  cpu_us=    178.16  total_us=    178.16
+[RUN   ] 10/10  npu_us=      0.00  cpu_us=    163.64  total_us=    163.64
+----------------------------------------------------------------
+NPU:   avg=0.00 us  min=0.00 us  max=0.00 us
+CPU:   avg=166.00 us  min=159.83 us  max=178.16 us
+Total: avg=166.00 us  min=159.83 us  max=178.16 us
+[RESULT] impl=numpy/fft N=1009 tile=0 npu_us=0.00 cpu_us=166.00 total_us=166.00 min_us=159.83 max_us=178.16 stages_npu=0 stages_cpu=0
+[VERIFY] impl=numpy/fft N=1009 tile=0 status=PASS mismatches=0/1009 err_ratio=0.000000 tol=1.0e-03 max_abs=2.908e-06 max_rel=9.700e-07
+================================================================

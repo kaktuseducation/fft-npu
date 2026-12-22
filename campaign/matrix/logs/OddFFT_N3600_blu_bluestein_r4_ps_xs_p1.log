@@ -1,0 +1,20 @@
+[INFO] ACL initialized, deviceId=0
+================================================================
+[BENCH ] impl=blu/bluestein_r4_ps_xs  N=3600  tile=352  warmup=2  runs=3
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:4 stage(s)) — the trigonometry is outside the timing on both sides
+----------------------------------------------------------------
+[BLUE  ] N=3600  M=8192 (=next_pow2(2N-1))  inner radix=4  inner stages=7 (npu=3 cpu=4) x2 per call
+[WARMUP] 1/2 done
+[WARMUP] 2/2 done
+[RUN   ] 1/3  npu_us=    802.62  cpu_us=  37578.08  total_us=  38380.70
+[RUN   ] 2/3  npu_us=    757.57  cpu_us=  13665.14  total_us=  14422.70
+[RUN   ] 3/3  npu_us=    669.28  cpu_us=  14213.90  total_us=  14883.18
+----------------------------------------------------------------
+NPU:   avg=743.16 us  min=669.28 us  max=802.62 us
+CPU:   avg=21819.04 us  min=13665.14 us  max=37578.08 us
+Total: avg=22562.19 us  min=14422.70 us  max=38380.70 us
+[RESULT] impl=blu/bluestein_r4_ps_xs N=3600 tile=352 npu_us=743.16 cpu_us=21819.04 total_us=22562.19 min_us=14422.70 max_us=38380.70 stages_npu=3 stages_cpu=4
+================================================================
+[VERIFY] impl=blu/bluestein_r4_ps_xs N=3600 tile=352 status=PASS mismatches=0/3600 err_ratio=0.000000 tol=1.0e-03 max_abs=3.237e-05 max_rel=1.485e-05
+[PLAN  ] stages_npu=3 stages_cpu=4 (the leading 4 stage(s) have t below the 32-byte DataCopy floor and run on the host)
+test pass

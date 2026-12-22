@@ -1,0 +1,18 @@
+[INFO] ACL initialized, deviceId=0
+================================================================
+[BENCH ] impl=r2/st_fs_xi  N=64  tile=8  warmup=2  runs=3
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:3 stage(s)) — the trigonometry is outside the timing on both sides
+----------------------------------------------------------------
+[WARMUP] 1/2 done
+[WARMUP] 2/2 done
+[RUN   ] 1/3  npu_us=     41.93  cpu_us=      5.76  total_us=     47.69
+[RUN   ] 2/3  npu_us=     38.47  cpu_us=      5.08  total_us=     43.55
+[RUN   ] 3/3  npu_us=     39.70  cpu_us=      4.86  total_us=     44.56
+----------------------------------------------------------------
+NPU:   avg=40.03 us  min=38.47 us  max=41.93 us
+CPU:   avg=5.23 us  min=4.86 us  max=5.76 us
+Total: avg=45.27 us  min=43.55 us  max=47.69 us
+[RESULT] impl=r2/st_fs_xi N=64 tile=8 npu_us=40.03 cpu_us=5.23 total_us=45.27 min_us=43.55 max_us=47.69 stages_npu=3 stages_cpu=3
+================================================================
+[VERIFY] impl=r2/st_fs_xi N=64 tile=8 status=PASS mismatches=0/64 err_ratio=0.000000 tol=1.0e-03 max_abs=1.599e-05 max_rel=6.212e-07
+test pass

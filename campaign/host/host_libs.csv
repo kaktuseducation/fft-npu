@@ -1,0 +1,2 @@
+library,N,runs,mean_us,median_us,sd_us,min_us,max_us,cv_percent,max_abs_err_vs_numpy,note
+numpy,2187,20,61.14,58.77,7.57,57.97,90.79,12.88,0,numpy pocketfft

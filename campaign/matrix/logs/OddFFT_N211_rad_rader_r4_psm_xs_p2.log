@@ -1,0 +1,20 @@
+[INFO] ACL initialized, deviceId=0
+================================================================
+[BENCH ] impl=rad/rader_r4_psm_xs  N=211  tile=352  warmup=2  runs=3
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:4 stage(s)) — the trigonometry is outside the timing on both sides
+----------------------------------------------------------------
+[RADER ] N=211 (prime)  L=210  M=512  g=2  g^-1=106  inner radix=4  inner stages=5 (npu=1 cpu=4) x2 per call
+[WARMUP] 1/2 done
+[WARMUP] 2/2 done
+[RUN   ] 1/3  npu_us=    439.31  cpu_us=   8465.53  total_us=   8904.85
+[RUN   ] 2/3  npu_us=    541.06  cpu_us=   6810.82  total_us=   7351.89
+[RUN   ] 3/3  npu_us=    353.51  cpu_us=   7024.29  total_us=   7377.81
+----------------------------------------------------------------
+NPU:   avg=444.63 us  min=353.51 us  max=541.06 us
+CPU:   avg=7433.55 us  min=6810.82 us  max=8465.53 us
+Total: avg=7878.18 us  min=7351.89 us  max=8904.85 us
+[RESULT] impl=rad/rader_r4_psm_xs N=211 tile=352 npu_us=444.63 cpu_us=7433.55 total_us=7878.18 min_us=7351.89 max_us=8904.85 stages_npu=1 stages_cpu=4
+================================================================
+[VERIFY] impl=rad/rader_r4_psm_xs N=211 tile=352 status=PASS mismatches=0/211 err_ratio=0.000000 tol=1.0e-03 max_abs=4.863e-06 max_rel=5.695e-06
+[PLAN  ] stages_npu=1 stages_cpu=4 (the leading 4 stage(s) have t below the 32-byte DataCopy floor and run on the host)
+test pass

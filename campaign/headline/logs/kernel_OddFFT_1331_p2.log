@@ -1,0 +1,27 @@
+[INFO] ACL initialized, deviceId=0
+================================================================
+[BENCH ] impl=blu/bluestein_r4_ps_xs  N=1331  tile=352  warmup=2  runs=10
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:3 stage(s)) — the trigonometry is outside the timing on both sides
+----------------------------------------------------------------
+[BLUE  ] N=1331  M=4096 (=next_pow2(2N-1))  inner radix=4  inner stages=6 (npu=3 cpu=3) x2 per call
+[WARMUP] 1/2 done
+[WARMUP] 2/2 done
+[RUN   ] 1/10  npu_us=    753.12  cpu_us=  11437.68  total_us=  12190.80
+[RUN   ] 2/10  npu_us=    963.43  cpu_us=  56848.96  total_us=  57812.39
+[RUN   ] 3/10  npu_us=    866.78  cpu_us=  10614.86  total_us=  11481.64
+[RUN   ] 4/10  npu_us=    640.18  cpu_us=  11795.02  total_us=  12435.21
+[RUN   ] 5/10  npu_us=    578.69  cpu_us=  11825.98  total_us=  12404.68
+[RUN   ] 6/10  npu_us=    690.34  cpu_us=  65514.72  total_us=  66205.07
+[RUN   ] 7/10  npu_us=    617.97  cpu_us=  13220.88  total_us=  13838.86
+[RUN   ] 8/10  npu_us=    829.22  cpu_us=  13512.05  total_us=  14341.27
+[RUN   ] 9/10  npu_us=    936.97  cpu_us=  11990.27  total_us=  12927.24
+[RUN   ] 10/10  npu_us=   1322.78  cpu_us=  60000.89  total_us=  61323.67
+----------------------------------------------------------------
+NPU:   avg=819.95 us  min=578.69 us  max=1322.78 us
+CPU:   avg=26676.13 us  min=10614.86 us  max=65514.72 us
+Total: avg=27496.08 us  min=11481.64 us  max=66205.07 us
+[RESULT] impl=blu/bluestein_r4_ps_xs N=1331 tile=352 npu_us=819.95 cpu_us=26676.13 total_us=27496.08 min_us=11481.64 max_us=66205.07 stages_npu=3 stages_cpu=3
+================================================================
+[VERIFY] impl=blu/bluestein_r4_ps_xs N=1331 tile=352 status=PASS mismatches=0/1331 err_ratio=0.000000 tol=1.0e-03 max_abs=1.630e-05 max_rel=5.282e-06
+[PLAN  ] stages_npu=3 stages_cpu=3 (the leading 3 stage(s) have t below the 32-byte DataCopy floor and run on the host)
+test pass

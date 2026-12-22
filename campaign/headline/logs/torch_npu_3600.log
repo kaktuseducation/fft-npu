@@ -1,0 +1,30 @@
+/home/ma-user/anaconda3/envs/PyTorch-2.10.0/lib/python3.12/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.1.0 owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.10.0/lib/python3.12/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.1.0/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.10.0/lib/python3.12/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.1.0 owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.10.0/lib/python3.12/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.1.0/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+[W1222 11:38:02.808800125 NPUCachingAllocator.cpp:202] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+[INFO ] N=3600 kind=complex64 device=npu:0 runs=10
+TN,3600,434.83,198.11,236.72
+TN,3600,416.40,222.76,193.64
+TN,3600,394.18,209.36,184.82
+TN,3600,372.49,192.29,180.20
+TN,3600,371.30,190.75,180.55
+TN,3600,398.25,189.54,208.71
+TN,3600,370.09,191.79,178.30
+TN,3600,361.62,182.34,179.28
+TN,3600,368.20,190.25,177.95
+TN,3600,362.91,186.73,176.18
+TNF,3600,198.11,198.11,0.00
+TNF,3600,222.76,222.76,0.00
+TNF,3600,209.36,209.36,0.00
+TNF,3600,192.29,192.29,0.00
+TNF,3600,190.75,190.75,0.00
+TNF,3600,189.54,189.54,0.00
+TNF,3600,191.79,191.79,0.00
+TNF,3600,182.34,182.34,0.00
+TNF,3600,190.25,190.25,0.00
+TNF,3600,186.73,186.73,0.00

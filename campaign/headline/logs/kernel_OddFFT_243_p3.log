@@ -1,0 +1,26 @@
+[INFO] ACL initialized, deviceId=0
+================================================================
+[BENCH ] impl=r3/winograd_ps_xs  N=243  tile=8  warmup=2  runs=10
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:4 stage(s)) — the trigonometry is outside the timing on both sides
+----------------------------------------------------------------
+[WARMUP] 1/2 done
+[WARMUP] 2/2 done
+[RUN   ] 1/10  npu_us=     49.82  cpu_us=   4668.37  total_us=   4718.19
+[RUN   ] 2/10  npu_us=     57.57  cpu_us=   4202.64  total_us=   4260.21
+[RUN   ] 3/10  npu_us=     55.97  cpu_us=   3763.21  total_us=   3819.18
+[RUN   ] 4/10  npu_us=     88.54  cpu_us=   4206.33  total_us=   4294.87
+[RUN   ] 5/10  npu_us=    122.82  cpu_us=   3581.86  total_us=   3704.68
+[RUN   ] 6/10  npu_us=     47.72  cpu_us=   3591.04  total_us=   3638.76
+[RUN   ] 7/10  npu_us=    101.23  cpu_us=   5019.37  total_us=   5120.60
+[RUN   ] 8/10  npu_us=     52.31  cpu_us=   4486.51  total_us=   4538.82
+[RUN   ] 9/10  npu_us=     68.57  cpu_us=  43740.51  total_us=  43809.08
+[RUN   ] 10/10  npu_us=     48.40  cpu_us=   3832.70  total_us=   3881.10
+----------------------------------------------------------------
+NPU:   avg=69.30 us  min=47.72 us  max=122.82 us
+CPU:   avg=8109.25 us  min=3581.86 us  max=43740.51 us
+Total: avg=8178.55 us  min=3638.76 us  max=43809.08 us
+[RESULT] impl=r3/winograd_ps_xs N=243 tile=8 npu_us=69.30 cpu_us=8109.25 total_us=8178.55 min_us=3638.76 max_us=43809.08 stages_npu=1 stages_cpu=4
+================================================================
+[VERIFY] impl=r3/winograd_ps_xs N=243 tile=8 status=PASS mismatches=0/243 err_ratio=0.000000 tol=1.0e-03 max_abs=3.844e-06 max_rel=5.195e-06
+[PLAN  ] stages_npu=1 stages_cpu=4 (the leading 4 stage(s) have t below the 32-byte DataCopy floor and run on the host)
+test pass

@@ -1,0 +1,20 @@
+[INFO] ACL initialized, deviceId=0
+================================================================
+[BENCH ] impl=r8/dit_fs_xs  N=4096  tile=512  warmup=2  runs=3
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:3 stage(s)) — the trigonometry is outside the timing on both sides
+----------------------------------------------------------------
+[DIT8-PLAN] AIV cores=40, stages on NPU=1, launches=1 (one per stage), tile=64 elements
+[DIT8-PLAN]   stage eighth=512    tiles=8     blockDim=8   tiles per core=1
+[WARMUP] 1/2 done
+[WARMUP] 2/2 done
+[RUN   ] 1/3  npu_us=     34.60  cpu_us=    320.22  total_us=    354.82
+[RUN   ] 2/3  npu_us=     34.16  cpu_us=    317.64  total_us=    351.80
+[RUN   ] 3/3  npu_us=     31.71  cpu_us=    317.95  total_us=    349.66
+----------------------------------------------------------------
+NPU:   avg=33.49 us  min=31.71 us  max=34.60 us
+CPU:   avg=318.61 us  min=317.64 us  max=320.22 us
+Total: avg=352.10 us  min=349.66 us  max=354.82 us
+[RESULT] impl=r8/dit_fs_xs N=4096 tile=512 npu_us=33.49 cpu_us=318.61 total_us=352.10 min_us=349.66 max_us=354.82 stages_npu=1 stages_cpu=3
+================================================================
+[VERIFY] impl=r8/dit_fs_xs N=4096 tile=512 status=PASS mismatches=0/4096 err_ratio=0.000000 tol=1.0e-03 max_abs=2.047e-04 max_rel=5.721e-06
+test pass

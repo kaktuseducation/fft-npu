@@ -1,0 +1,30 @@
+[INFO] ACL initialized, deviceId=0
+================================================================
+[BENCH ] impl=mix/frank_hi_psm_xs  N=720  tile=8  warmup=2  runs=10
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:3 stage(s)) — the trigonometry is outside the timing on both sides
+----------------------------------------------------------------
+[FRANK ] N=720  stages=5  order=large-radix-first  host_prefix=3
+[FRANK ] plan: 5/sym 4/direct 4/direct 3/sym 3/sym
+[FRANK ] predicted 166.7 us  (launch=40.962 us/stage, data=0.000731 us/point/stage, host=0.03876 us/point/host-stage, 40-core fit)
+[FRANK ] coefficients MEASURED from output/matrix.csv; magnitude good to ~31% out of sample; no tile term; the stage ORDER above is forced by the caller, not chosen by the model (it would be right 71% of the time)
+[WARMUP] 1/2 done
+[WARMUP] 2/2 done
+[RUN   ] 1/10  npu_us=     99.76  cpu_us=   3989.14  total_us=   4088.91
+[RUN   ] 2/10  npu_us=     74.49  cpu_us=   5227.63  total_us=   5302.12
+[RUN   ] 3/10  npu_us=    179.63  cpu_us=   4773.19  total_us=   4952.82
+[RUN   ] 4/10  npu_us=     69.83  cpu_us=   5022.58  total_us=   5092.41
+[RUN   ] 5/10  npu_us=    189.78  cpu_us=   5498.94  total_us=   5688.72
+[RUN   ] 6/10  npu_us=     78.71  cpu_us=   3928.97  total_us=   4007.68
+[RUN   ] 7/10  npu_us=     98.64  cpu_us=   4807.53  total_us=   4906.17
+[RUN   ] 8/10  npu_us=     77.68  cpu_us=  26741.18  total_us=  26818.86
+[RUN   ] 9/10  npu_us=     63.01  cpu_us=   3691.21  total_us=   3754.22
+[RUN   ] 10/10  npu_us=     73.89  cpu_us=   4787.27  total_us=   4861.16
+----------------------------------------------------------------
+NPU:   avg=100.54 us  min=63.01 us  max=189.78 us
+CPU:   avg=6846.77 us  min=3691.21 us  max=26741.18 us
+Total: avg=6947.31 us  min=3754.22 us  max=26818.86 us
+[RESULT] impl=mix/frank_hi_psm_xs N=720 tile=8 npu_us=100.54 cpu_us=6846.77 total_us=6947.31 min_us=3754.22 max_us=26818.86 stages_npu=2 stages_cpu=3
+================================================================
+[VERIFY] impl=mix/frank_hi_psm_xs N=720 tile=8 status=PASS mismatches=0/720 err_ratio=0.000000 tol=1.0e-03 max_abs=7.864e-06 max_rel=1.413e-05
+[PLAN  ] stages_npu=2 stages_cpu=3 (the leading 3 stage(s) have t below the 32-byte DataCopy floor and run on the host)
+test pass

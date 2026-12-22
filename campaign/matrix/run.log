@@ -1,0 +1,8 @@
+nohup: ignoring input
+[INFO ] CANN: /usr/local/Ascend/cann-9.1.0/bin/setenv.bash
+[INFO ] resuming: 352 (cell, process) pairs already recorded
+[INFO ] OddFFT: 1193 PASSing cells in /home/ma-user/work/newinstance_package/24SF03451-FFT-NPU/OddFFT/output/matrix_final.csv
+[INFO ] FFTBench: 220 PASSing cells in /home/ma-user/work/newinstance_package/24SF03451-FFT-NPU/FFTBench/output/matrix_final.csv
+
+[DONE ] /home/ma-user/work/newinstance_package/24SF03451-FFT-NPU/campaign/matrix/matrix_repeat.csv
+       1413 cells visited

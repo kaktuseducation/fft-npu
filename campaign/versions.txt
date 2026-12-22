@@ -1,0 +1,6 @@
+numpy(ms env): 1.26.4
+numpy(torch env): 1.26.4
+mindspore: 2.11.0
+torch: 2.10.0+cpu
+torch_npu: 2.10.0.post4
+python(torch env): Python 3.12.3

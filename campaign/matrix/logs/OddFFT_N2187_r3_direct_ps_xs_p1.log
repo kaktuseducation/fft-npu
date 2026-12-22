@@ -1,0 +1,19 @@
+[INFO] ACL initialized, deviceId=0
+================================================================
+[BENCH ] impl=r3/direct_ps_xs  N=2187  tile=352  warmup=2  runs=3
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:4 stage(s)) — the trigonometry is outside the timing on both sides
+----------------------------------------------------------------
+[WARMUP] 1/2 done
+[WARMUP] 2/2 done
+[RUN   ] 1/3  npu_us=    161.15  cpu_us=  11280.39  total_us=  11441.54
+[RUN   ] 2/3  npu_us=    156.51  cpu_us=   9322.72  total_us=   9479.23
+[RUN   ] 3/3  npu_us=    107.14  cpu_us=   7396.05  total_us=   7503.19
+----------------------------------------------------------------
+NPU:   avg=141.60 us  min=107.14 us  max=161.15 us
+CPU:   avg=9333.05 us  min=7396.05 us  max=11280.39 us
+Total: avg=9474.65 us  min=7503.19 us  max=11441.54 us
+[RESULT] impl=r3/direct_ps_xs N=2187 tile=352 npu_us=141.60 cpu_us=9333.05 total_us=9474.65 min_us=7503.19 max_us=11441.54 stages_npu=3 stages_cpu=4
+================================================================
+[VERIFY] impl=r3/direct_ps_xs N=2187 tile=352 status=PASS mismatches=0/2187 err_ratio=0.000000 tol=1.0e-03 max_abs=1.621e-05 max_rel=1.075e-05
+[PLAN  ] stages_npu=3 stages_cpu=4 (the leading 4 stage(s) have t below the 32-byte DataCopy floor and run on the host)
+test pass

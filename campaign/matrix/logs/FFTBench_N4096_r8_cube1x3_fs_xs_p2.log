@@ -1,0 +1,20 @@
+[INFO] ACL initialized, deviceId=0
+================================================================
+[BENCH ] impl=r8/cube1x3_fs_xs  N=4096  tile=512  warmup=2  runs=3
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:3 stage(s)) — the trigonometry is outside the timing on both sides
+----------------------------------------------------------------
+[TILING-DEBUG] usedCoreNum=1 M=16 N=128 Ka=16 Kb=16 singleCoreM=16 singleCoreN=128 singleCoreK=16 baseM=16 baseN=128 baseK=16 depthA1=1 depthB1=1 stepM=1 stepN=1
+[CUBE-PLAN] scheme=cube1 (1 matmul), AIC cores=20, tiles=4, groups=1, launches=3 (repack+matmul+unpack per group), batch=128 columns, matmuls per tile=3 (terms=3 x 1 matmul), scratch=640 KB
+[WARMUP] 1/2 done
+[WARMUP] 2/2 done
+[RUN   ] 1/3  npu_us=     64.25  cpu_us=    320.51  total_us=    384.76
+[RUN   ] 2/3  npu_us=     60.21  cpu_us=    318.80  total_us=    379.01
+[RUN   ] 3/3  npu_us=     63.55  cpu_us=    332.81  total_us=    396.36
+----------------------------------------------------------------
+NPU:   avg=62.67 us  min=60.21 us  max=64.25 us
+CPU:   avg=324.04 us  min=318.80 us  max=332.81 us
+Total: avg=386.71 us  min=379.01 us  max=396.36 us
+[RESULT] impl=r8/cube1x3_fs_xs N=4096 tile=512 npu_us=62.67 cpu_us=324.04 total_us=386.71 min_us=379.01 max_us=396.36 stages_npu=1 stages_cpu=3
+================================================================
+[VERIFY] impl=r8/cube1x3_fs_xs N=4096 tile=512 status=PASS mismatches=0/4096 err_ratio=0.000000 tol=1.0e-03 max_abs=1.887e-04 max_rel=4.992e-06
+test pass

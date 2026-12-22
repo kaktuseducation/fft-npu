@@ -1,0 +1,27 @@
+[INFO] ACL initialized, deviceId=0
+================================================================
+[BENCH ] impl=r4/dit_fsm_xs  N=64  tile=8  warmup=2  runs=10
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:2 stage(s)) — the trigonometry is outside the timing on both sides
+----------------------------------------------------------------
+[DIT4-PLAN] AIV cores=40, stages on NPU=1, launches=1 (one per stage), tile=64 elements
+[DIT4-PLAN]   stage quarter=16     tiles=1      blockDim=1   tiles per core=1
+[WARMUP] 1/2 done
+[WARMUP] 2/2 done
+[RUN   ] 1/10  npu_us=     53.39  cpu_us=      2.28  total_us=     55.67
+[RUN   ] 2/10  npu_us=     25.60  cpu_us=      2.12  total_us=     27.72
+[RUN   ] 3/10  npu_us=     41.10  cpu_us=      2.02  total_us=     43.12
+[RUN   ] 4/10  npu_us=     34.34  cpu_us=      2.10  total_us=     36.44
+[RUN   ] 5/10  npu_us=     22.65  cpu_us=      2.02  total_us=     24.67
+[RUN   ] 6/10  npu_us=     35.76  cpu_us=      2.04  total_us=     37.80
+[RUN   ] 7/10  npu_us=     35.07  cpu_us=      2.01  total_us=     37.08
+[RUN   ] 8/10  npu_us=     23.57  cpu_us=      1.96  total_us=     25.53
+[RUN   ] 9/10  npu_us=     38.61  cpu_us=      1.98  total_us=     40.59
+[RUN   ] 10/10  npu_us=     26.06  cpu_us=      2.09  total_us=     28.15
+----------------------------------------------------------------
+NPU:   avg=33.62 us  min=22.65 us  max=53.39 us
+CPU:   avg=2.06 us  min=1.96 us  max=2.28 us
+Total: avg=35.68 us  min=24.67 us  max=55.67 us
+[RESULT] impl=r4/dit_fsm_xs N=64 tile=8 npu_us=33.62 cpu_us=2.06 total_us=35.68 min_us=24.67 max_us=55.67 stages_npu=1 stages_cpu=2
+================================================================
+[VERIFY] impl=r4/dit_fsm_xs N=64 tile=8 status=PASS mismatches=0/64 err_ratio=0.000000 tol=1.0e-03 max_abs=1.538e-05 max_rel=6.222e-07
+test pass
