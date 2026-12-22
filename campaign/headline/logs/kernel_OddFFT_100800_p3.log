@@ -9,21 +9,21 @@
 [FRANK ] coefficients MEASURED from output/matrix.csv; magnitude good to ~31% out of sample; no tile term; the stage ORDER above is forced by the caller, not chosen by the model (it would be right 71% of the time)
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/10  npu_us=    385.44  cpu_us=   2735.28  total_us=   3120.72
-[RUN   ] 2/10  npu_us=    374.42  cpu_us=   3822.72  total_us=   4197.15
-[RUN   ] 3/10  npu_us=    466.67  cpu_us=   2900.75  total_us=   3367.42
-[RUN   ] 4/10  npu_us=    372.87  cpu_us=   3190.10  total_us=   3562.97
-[RUN   ] 5/10  npu_us=    472.24  cpu_us=   3207.32  total_us=   3679.56
-[RUN   ] 6/10  npu_us=    389.76  cpu_us=   2937.56  total_us=   3327.32
-[RUN   ] 7/10  npu_us=    385.81  cpu_us=   2326.39  total_us=   2712.21
-[RUN   ] 8/10  npu_us=    382.56  cpu_us=   2917.62  total_us=   3300.18
-[RUN   ] 9/10  npu_us=    378.56  cpu_us=   2256.23  total_us=   2634.80
-[RUN   ] 10/10  npu_us=    461.15  cpu_us=   2306.76  total_us=   2767.92
+[RUN   ] 1/10  npu_us=    350.20  cpu_us=    955.68  total_us=   1305.88
+[RUN   ] 2/10  npu_us=    353.77  cpu_us=    926.18  total_us=   1279.95
+[RUN   ] 3/10  npu_us=    348.65  cpu_us=    929.76  total_us=   1278.41
+[RUN   ] 4/10  npu_us=    354.93  cpu_us=    932.87  total_us=   1287.80
+[RUN   ] 5/10  npu_us=    357.31  cpu_us=    938.21  total_us=   1295.52
+[RUN   ] 6/10  npu_us=    345.99  cpu_us=    923.04  total_us=   1269.03
+[RUN   ] 7/10  npu_us=    348.12  cpu_us=    912.32  total_us=   1260.44
+[RUN   ] 8/10  npu_us=    357.34  cpu_us=    946.27  total_us=   1303.62
+[RUN   ] 9/10  npu_us=    338.10  cpu_us=    936.79  total_us=   1274.89
+[RUN   ] 10/10  npu_us=    340.62  cpu_us=   1015.48  total_us=   1356.10
 ----------------------------------------------------------------
-NPU:   avg=406.95 us  min=372.87 us  max=472.24 us
-CPU:   avg=2860.07 us  min=2256.23 us  max=3822.72 us
-Total: avg=3267.02 us  min=2634.80 us  max=4197.15 us
-[RESULT] impl=mix/frank_hi_psm_xs N=100800 tile=352 npu_us=406.95 cpu_us=2860.07 total_us=3267.02 min_us=2634.80 max_us=4197.15 stages_npu=6 stages_cpu=2
+NPU:   avg=349.51 us  min=338.10 us  max=357.34 us
+CPU:   avg=941.66 us  min=912.32 us  max=1015.48 us
+Total: avg=1291.16 us  min=1260.44 us  max=1356.10 us
+[RESULT] impl=mix/frank_hi_psm_xs N=100800 tile=352 npu_us=349.51 cpu_us=941.66 total_us=1291.16 min_us=1260.44 max_us=1356.10 stages_npu=6 stages_cpu=2
 ================================================================
 [VERIFY] impl=mix/frank_hi_psm_xs N=100800 tile=352 status=PASS mismatches=0/100800 err_ratio=0.000000 tol=1.0e-03 max_abs=1.543e-04 max_rel=6.413e-05
 [PLAN  ] stages_npu=6 stages_cpu=2 (the leading 2 stage(s) have t below the 32-byte DataCopy floor and run on the host)

@@ -1,0 +1,57 @@
+==============================================================================
+WHOLE-MATRIX REPEAT CAMPAIGN -- SUMMARY
+==============================================================================
+
+1. coverage
+   cells measured            : 1408
+   timed runs recorded       : 8448
+   FFTBench   cells : 220
+   OddFFT     cells : 1188
+
+2. per-cell uncertainty (all runs / with the cold first run removed)
+   project    cv median/p90/max      warm median/p90/max   
+   FFTBench      1.4 /   6.9 /  58.4         1.5 /   6.8 /  62.1
+   FFTBench   cells with cv > 20%: 4 (2%); warm: 4 (2%)
+   OddFFT       13.5 /  61.7 / 134.2        13.1 /  59.5 / 131.3
+   OddFFT     cells with cv > 20%: 436 (37%); warm: 433 (36%)
+
+3. the cold first run
+   cells with a marked cold run : 1408
+   first / median: median 1.001, p90 1.208, max 4.831
+   cells where the cold run alone pushes cv over 20%: 27
+   cells where the first run is more than 20% slower: 149 (11%)
+
+4. the single draw recorded in the matrix against the repeats of the
+   same cell: how far is the quoted number from the median, and how
+   often does it fall outside the range of its own repeats
+   cells compared with the matrix value : 1408 (no matrix match: 0)
+   |matrix value - median| / median: median 69.0%, p90 96.0%, max 4409.6%
+   matrix value outside the range of its own repeats: 1338 (95.0%)
+       below the slowest repeat : 866
+       above the fastest repeat : 472
+   |first run - median| / median: median 3.3%, p90 30.6%, max 383.1%
+
+5. uncertainty against the host share of the cell
+   host share       cells    cv median  cv p90    
+   0-9%             382      1.3        6.7       
+   10-49%           107      3.3        11.0      
+   50-89%           266      9.2        49.8      
+   90-100%          653      23.2       71.5      
+
+6. the cells with the largest deviation of their first run
+   project   N        variant                    median    first     ratio   
+   OddFFT    211      rad/rader_r2_ps_xs         16055.60  77567.40  4.831   
+   OddFFT    15625    r5/rader_psm_xs            7304.23   33903.84  4.642   
+   OddFFT    720      blu/bluestein_r2_ps_xs     14551.40  64394.35  4.425   
+   OddFFT    1009     rad/rader_r2_ps_xs         15406.22  61002.33  3.960   
+   OddFFT    3125     r5/winograd_ps_xs          3717.02   13707.92  3.688   
+   OddFFT    10007    rad/rader_r2_psm_xs        17841.17  64944.19  3.640   
+   OddFFT    211      rad/rader_r2_psm_xs        16291.67  58656.63  3.600   
+   OddFFT    3125     r5/winograd_psm_xs         4602.44   15923.23  3.460   
+   OddFFT    16807    r7/sym_psm_xs              3662.93   11877.87  3.243   
+   OddFFT    2401     r7/direct_psm_xs           3376.03   10820.64  3.205   
+   OddFFT    1009     rad/rader_r2_ps_xs         14365.15  45446.70  3.164   
+   OddFFT    15625    r5/rader_psm_xs            5588.51   16383.93  2.932   
+   OddFFT    720      blu/bluestein_r2_psm_xs    16490.85  46762.04  2.836   
+   OddFFT    2401     r7/rader_ps_xs             2864.82   7633.71   2.665   
+   OddFFT    10007    blu/bluestein_r4_psm_xs    19740.06  51405.93  2.604   

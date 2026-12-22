@@ -1,0 +1,55 @@
+nohup: ignoring input
+[INFO ] CANN: /usr/local/Ascend/cann-9.1.0/bin/setenv.bash
+[INFO ] 24 lengths, 3 kernel processes, 3 repeats of every baseline
+[INFO ] resuming: 120 (N, source) pairs already recorded
+
+[1/24] N=64 FFTBench r4/dit_fsm_xs tile=8 floor=0 (matrix said 43.10 us)
+
+[2/24] N=101 OddFFT rad/rader_r4_psm_xs tile=352 floor=64 (matrix said 471.65 us)
+
+[3/24] N=125 OddFFT r5/direct_psm_xs tile=64 floor=64 (matrix said 27.83 us)
+
+[4/24] N=211 OddFFT rad/rader_r4_psm_xs tile=64 floor=8 (matrix said 587.80 us)
+
+[5/24] N=243 OddFFT r3/winograd_ps_xs tile=8 floor=64 (matrix said 83.41 us)
+
+[6/24] N=256 OddFFT r4/direct_psm_xs tile=8 floor=64 (matrix said 83.39 us)
+
+[7/24] N=343 OddFFT r7/winograd_psm_xs tile=352 floor=64 (matrix said 48.82 us)
+
+[8/24] N=720 OddFFT mix/frank_hi_psm_xs tile=8 floor=64 (matrix said 105.14 us)
+
+[9/24] N=1009 OddFFT rad/rader_r4_psm_xs tile=352 floor=64 (matrix said 767.32 us)
+
+[10/24] N=1331 OddFFT blu/bluestein_r4_ps_xs tile=352 floor=64 (matrix said 921.55 us)
+
+[11/24] N=2187 OddFFT r3/direct_psm_xs tile=64 floor=64 (matrix said 194.30 us)
+
+[12/24] N=2401 OddFFT r7/winograd_psm_xs tile=64 floor=8 (matrix said 101.34 us)
+
+[13/24] N=3125 OddFFT r5/sym_psm_xs tile=352 floor=64 (matrix said 129.85 us)
+
+[14/24] N=3600 OddFFT mix/frank_hi_psm_xs tile=352 floor=64 (matrix said 176.61 us)
+
+[15/24] N=4096 FFTBench r4/dit_fsm_xs tile=8 floor=0 (matrix said 142.46 us)
+
+[16/24] N=10007 OddFFT blu/bluestein_r4_psm_xs tile=352 floor=64 (matrix said 3959.71 us)
+
+[17/24] N=15625 OddFFT r5/winograd_psm_xs tile=64 floor=8 (matrix said 277.84 us)
+
+[18/24] N=16807 OddFFT r7/winograd_psm_xs tile=64 floor=8 (matrix said 218.83 us)
+
+[19/24] N=19683 OddFFT r3/sym_psm_xs tile=352 floor=64 (matrix said 786.17 us)
+
+[20/24] N=30240 OddFFT mix/frank_hi_psm_xs tile=352 floor=8 (matrix said 489.63 us)
+
+[21/24] N=32768 OddFFT r2/direct_psm_xs tile=64 floor=1 (matrix said 2701.32 us)
+
+[22/24] N=65536 OddFFT r4/direct_psm_xs tile=352 floor=8 (matrix said 1298.88 us)
+
+[23/24] N=100800 OddFFT mix/frank_hi_psm_xs tile=352 floor=8 (matrix said 999.72 us)
+
+[24/24] N=262144 FFTBench r4/dit_fsm_xs tile=8 floor=0 (matrix said 6884.78 us)
+
+[DONE ] /home/ma-user/work/newinstance_package/24SF03451-FFT-NPU/campaign/headline/headline_campaign.csv
+       1344 rows

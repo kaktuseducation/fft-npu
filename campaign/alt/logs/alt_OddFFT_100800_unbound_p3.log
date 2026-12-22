@@ -9,14 +9,14 @@
 [FRANK ] coefficients MEASURED from output/matrix.csv; magnitude good to ~31% out of sample; no tile term; the stage ORDER above is forced by the caller, not chosen by the model (it would be right 71% of the time)
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/3  npu_us=    924.09  cpu_us=   4538.54  total_us=   5462.62
-[RUN   ] 2/3  npu_us=   1018.79  cpu_us=   4565.88  total_us=   5584.66
-[RUN   ] 3/3  npu_us=    942.30  cpu_us=   4543.23  total_us=   5485.53
+[RUN   ] 1/3  npu_us=   1177.87  cpu_us=   4602.21  total_us=   5780.08
+[RUN   ] 2/3  npu_us=   1186.29  cpu_us=   3851.90  total_us=   5038.19
+[RUN   ] 3/3  npu_us=   1244.26  cpu_us=   3749.58  total_us=   4993.84
 ----------------------------------------------------------------
-NPU:   avg=961.72 us  min=924.09 us  max=1018.79 us
-CPU:   avg=4549.22 us  min=4538.54 us  max=4565.88 us
-Total: avg=5510.94 us  min=5462.62 us  max=5584.66 us
-[RESULT] impl=mix/frank_lo_psm_xs N=100800 tile=352 npu_us=961.72 cpu_us=4549.22 total_us=5510.94 min_us=5462.62 max_us=5584.66 stages_npu=6 stages_cpu=2
+NPU:   avg=1202.80 us  min=1177.87 us  max=1244.26 us
+CPU:   avg=4067.90 us  min=3749.58 us  max=4602.21 us
+Total: avg=5270.70 us  min=4993.84 us  max=5780.08 us
+[RESULT] impl=mix/frank_lo_psm_xs N=100800 tile=352 npu_us=1202.80 cpu_us=4067.90 total_us=5270.70 min_us=4993.84 max_us=5780.08 stages_npu=6 stages_cpu=2
 ================================================================
 [VERIFY] impl=mix/frank_lo_psm_xs N=100800 tile=352 status=PASS mismatches=0/100800 err_ratio=0.000000 tol=1.0e-03 max_abs=1.763e-04 max_rel=9.851e-05
 [PLAN  ] stages_npu=6 stages_cpu=2 (the leading 2 stage(s) have t below the 32-byte DataCopy floor and run on the host)

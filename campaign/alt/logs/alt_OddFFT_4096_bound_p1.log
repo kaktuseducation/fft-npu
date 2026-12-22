@@ -5,14 +5,14 @@
 ----------------------------------------------------------------
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/3  npu_us=    234.66  cpu_us=    925.18  total_us=   1159.85
-[RUN   ] 2/3  npu_us=    268.90  cpu_us=  31979.30  total_us=  32248.20
-[RUN   ] 3/3  npu_us=    215.02  cpu_us=  19116.76  total_us=  19331.78
+[RUN   ] 1/3  npu_us=    226.92  cpu_us=  19622.92  total_us=  19849.84
+[RUN   ] 2/3  npu_us=    225.45  cpu_us=  43449.35  total_us=  43674.81
+[RUN   ] 3/3  npu_us=    171.11  cpu_us=  43547.07  total_us=  43718.19
 ----------------------------------------------------------------
-NPU:   avg=239.53 us  min=215.02 us  max=268.90 us
-CPU:   avg=17340.42 us  min=925.18 us  max=31979.30 us
-Total: avg=17579.94 us  min=1159.85 us  max=32248.20 us
-[RESULT] impl=r4/direct_psm_xs N=4096 tile=8 npu_us=239.53 cpu_us=17340.42 total_us=17579.94 min_us=1159.85 max_us=32248.20 stages_npu=4 stages_cpu=2
+NPU:   avg=207.83 us  min=171.11 us  max=226.92 us
+CPU:   avg=35539.78 us  min=19622.92 us  max=43547.07 us
+Total: avg=35747.61 us  min=19849.84 us  max=43718.19 us
+[RESULT] impl=r4/direct_psm_xs N=4096 tile=8 npu_us=207.83 cpu_us=35539.78 total_us=35747.61 min_us=19849.84 max_us=43718.19 stages_npu=4 stages_cpu=2
 ================================================================
 [VERIFY] impl=r4/direct_psm_xs N=4096 tile=8 status=PASS mismatches=0/4096 err_ratio=0.000000 tol=1.0e-03 max_abs=2.320e-05 max_rel=4.751e-06
 [PLAN  ] stages_npu=4 stages_cpu=2 (the leading 2 stage(s) have t below the 32-byte DataCopy floor and run on the host)

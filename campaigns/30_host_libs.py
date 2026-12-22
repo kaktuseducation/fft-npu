@@ -98,29 +98,35 @@ def bench_fftw(x, warmup, runs):
                       "conda install -c conda-forge fftw, or point "
                       "FFTW_LIB_DIR at the directory that holds it")
     n = x.size
+    # the single-precision library exports fftwf_* and the double-precision
+    # one fftw_*; calling the wrong set raises "undefined symbol"
+    prefix = "fftwf" if single else "fftw"
+    plan_dft_1d = getattr(lib, prefix + "_plan_dft_1d")
+    execute = getattr(lib, prefix + "_execute")
+    destroy = getattr(lib, prefix + "_destroy_plan")
     if single:
         dtype = np.complex64
     else:
         dtype = np.complex128
-    lib.fftw_plan_dft_1d.restype = ctypes.c_void_p
-    lib.fftw_plan_dft_1d.argtypes = [ctypes.c_int, ctypes.c_void_p,
-                                      ctypes.c_void_p, ctypes.c_int]
-    lib.fftw_execute.argtypes = [ctypes.c_void_p]
-    lib.fftw_destroy_plan.argtypes = [ctypes.c_void_p]
+    plan_dft_1d.restype = ctypes.c_void_p
+    plan_dft_1d.argtypes = [ctypes.c_int, ctypes.c_void_p,
+                            ctypes.c_void_p, ctypes.c_int]
+    execute.argtypes = [ctypes.c_void_p]
+    destroy.argtypes = [ctypes.c_void_p]
     buf_in = np.empty(n, dtype=dtype)
     buf_out = np.empty(n, dtype=dtype)
-    plan = lib.fftw_plan_dft_1d(n, buf_in.ctypes.data, buf_out.ctypes.data,
-                                -1, 64)   # FFTW_FORWARD, FFTW_ESTIMATE
+    plan = plan_dft_1d(n, buf_in.ctypes.data, buf_out.ctypes.data,
+                       -1, 64)   # FFTW_FORWARD, FFTW_ESTIMATE
     if not plan:
-        return None, "fftw_plan_dft_1d failed"
+        return None, "%s_plan_dft_1d failed" % prefix
 
     def run(v):
         buf_in[:] = v.astype(dtype)
-        lib.fftw_execute(plan)
+        execute(plan)
         return buf_out.copy()
 
     vals, out = time_it(run, x, warmup, runs)
-    lib.fftw_destroy_plan(plan)
+    destroy(plan)
     return (vals, out), "fftw3%s" % (" (single precision)" if single else "")
 
 

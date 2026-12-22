@@ -6,25 +6,25 @@
   warnings.warn(f"Warning: The {path} owner does not match the current owner.")
 /home/ma-user/anaconda3/envs/PyTorch-2.10.0/lib/python3.12/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.1.0/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
   warnings.warn(f"Warning: The {path} owner does not match the current owner.")
-[W1222 11:32:11.369398364 NPUCachingAllocator.cpp:202] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+[W1222 15:59:07.953750653 NPUCachingAllocator.cpp:202] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
 [INFO ] N=2187 kind=complex64 device=npu:0 runs=10
-TN,2187,409.88,182.46,227.41
-TN,2187,375.09,189.20,185.89
-TN,2187,359.60,180.75,178.85
-TN,2187,365.34,184.83,180.51
-TN,2187,354.77,181.46,173.31
-TN,2187,356.71,180.38,176.33
-TN,2187,372.43,197.11,175.32
-TN,2187,358.62,183.34,175.28
-TN,2187,355.85,181.73,174.12
-TN,2187,353.85,179.53,174.32
-TNF,2187,182.46,182.46,0.00
-TNF,2187,189.20,189.20,0.00
-TNF,2187,180.75,180.75,0.00
-TNF,2187,184.83,184.83,0.00
-TNF,2187,181.46,181.46,0.00
-TNF,2187,180.38,180.38,0.00
-TNF,2187,197.11,197.11,0.00
-TNF,2187,183.34,183.34,0.00
-TNF,2187,181.73,181.73,0.00
-TNF,2187,179.53,179.53,0.00
+TN,2187,405.03,188.72,216.31
+TN,2187,386.45,196.26,190.19
+TN,2187,371.23,198.84,172.39
+TN,2187,361.95,191.15,170.80
+TN,2187,355.01,186.66,168.35
+TN,2187,357.02,187.69,169.33
+TN,2187,353.94,187.21,166.73
+TN,2187,352.64,188.35,164.29
+TN,2187,353.75,188.53,165.22
+TN,2187,348.40,181.98,166.42
+TNF,2187,188.72,188.72,0.00
+TNF,2187,196.26,196.26,0.00
+TNF,2187,198.84,198.84,0.00
+TNF,2187,191.15,191.15,0.00
+TNF,2187,186.66,186.66,0.00
+TNF,2187,187.69,187.69,0.00
+TNF,2187,187.21,187.21,0.00
+TNF,2187,188.35,188.35,0.00
+TNF,2187,188.53,188.53,0.00
+TNF,2187,181.98,181.98,0.00

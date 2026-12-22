@@ -63,6 +63,25 @@ FFTBench|r4/dit_fsm_xs|4096|8|0
 FFTBench|r4/dit_fsm_xs|262144|8|0
 "
 
+# The OpenMP state is part of the protocol, not a detail of the shell.
+# The matrix runner sets the thread count from the cgroup quota and the
+# placement by calibration; without the thread count the OpenMP runtime lays
+# nproc threads on a quarter of that quota, and the cells with a host stage
+# measure several times slower than they do under the matrix protocol.
+if [ -r /sys/fs/cgroup/cpu.max ]; then
+    read -r _Q _P < /sys/fs/cgroup/cpu.max
+    if [ "$_Q" != "max" ]; then OMP_THREADS=$(( _Q / _P )); fi
+elif [ -r /sys/fs/cgroup/cpu/cpu.cfs_quota_us ]; then
+    _Q=$(cat /sys/fs/cgroup/cpu/cpu.cfs_quota_us)
+    _P=$(cat /sys/fs/cgroup/cpu/cpu.cfs_period_us)
+    if [ "$_Q" -gt 0 ] 2>/dev/null; then OMP_THREADS=$(( _Q / _P )); fi
+fi
+if [ -z "${OMP_THREADS:-}" ] || [ "$OMP_THREADS" -lt 1 ] 2>/dev/null; then
+    OMP_THREADS=$(nproc)
+fi
+export OMP_NUM_THREADS="$OMP_THREADS"
+echo "[INFO ] OpenMP threads: $OMP_THREADS"
+
 LAST=""
 while IFS='|' read -r PROJ V N T MT; do
     [ -z "$PROJ" ] && continue
@@ -94,6 +113,7 @@ while IFS='|' read -r PROJ V N T MT; do
                 export OMP_PROC_BIND=false
                 unset OMP_PLACES
             fi
+            export OMP_NUM_THREADS="$OMP_THREADS"
             LOG="$CAMPDIR/logs/alt_${PROJ}_${N}_${MODE}_p${P}.log"
             if [ "$PROJ" = "OddFFT" ]; then
                 timeout 600 "$BIN" "$V" "$T" 2 "$RUNS" "$MT" > "$LOG" 2>&1

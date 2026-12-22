@@ -5,21 +5,21 @@
 ----------------------------------------------------------------
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/10  npu_us=     48.77  cpu_us=   4629.33  total_us=   4678.10
-[RUN   ] 2/10  npu_us=     45.78  cpu_us=   4608.65  total_us=   4654.43
-[RUN   ] 3/10  npu_us=     43.96  cpu_us=   4338.83  total_us=   4382.79
-[RUN   ] 4/10  npu_us=     70.66  cpu_us=   4643.16  total_us=   4713.82
-[RUN   ] 5/10  npu_us=     58.03  cpu_us=   3636.27  total_us=   3694.30
-[RUN   ] 6/10  npu_us=     64.89  cpu_us=   4244.35  total_us=   4309.24
-[RUN   ] 7/10  npu_us=     47.73  cpu_us=   4448.70  total_us=   4496.43
-[RUN   ] 8/10  npu_us=     46.11  cpu_us=   4432.25  total_us=   4478.36
-[RUN   ] 9/10  npu_us=     57.31  cpu_us=  41457.61  total_us=  41514.92
-[RUN   ] 10/10  npu_us=     67.04  cpu_us=   3698.49  total_us=   3765.54
+[RUN   ] 1/10  npu_us=     45.10  cpu_us=     57.11  total_us=    102.21
+[RUN   ] 2/10  npu_us=     61.60  cpu_us=     58.88  total_us=    120.48
+[RUN   ] 3/10  npu_us=     73.90  cpu_us=    117.63  total_us=    191.53
+[RUN   ] 4/10  npu_us=     57.48  cpu_us=    208.53  total_us=    266.01
+[RUN   ] 5/10  npu_us=     51.32  cpu_us=     49.11  total_us=    100.43
+[RUN   ] 6/10  npu_us=     50.80  cpu_us=     62.16  total_us=    112.96
+[RUN   ] 7/10  npu_us=     49.70  cpu_us=     50.23  total_us=     99.93
+[RUN   ] 8/10  npu_us=     49.19  cpu_us=     53.16  total_us=    102.35
+[RUN   ] 9/10  npu_us=     81.01  cpu_us=    498.60  total_us=    579.61
+[RUN   ] 10/10  npu_us=     43.00  cpu_us=    108.89  total_us=    151.89
 ----------------------------------------------------------------
-NPU:   avg=55.03 us  min=43.96 us  max=70.66 us
-CPU:   avg=8013.76 us  min=3636.27 us  max=41457.61 us
-Total: avg=8068.79 us  min=3694.30 us  max=41514.92 us
-[RESULT] impl=r3/winograd_ps_xs N=243 tile=8 npu_us=55.03 cpu_us=8013.76 total_us=8068.79 min_us=3694.30 max_us=41514.92 stages_npu=1 stages_cpu=4
+NPU:   avg=56.31 us  min=43.00 us  max=81.01 us
+CPU:   avg=126.43 us  min=49.11 us  max=498.60 us
+Total: avg=182.74 us  min=99.93 us  max=579.61 us
+[RESULT] impl=r3/winograd_ps_xs N=243 tile=8 npu_us=56.31 cpu_us=126.43 total_us=182.74 min_us=99.93 max_us=579.61 stages_npu=1 stages_cpu=4
 ================================================================
 [VERIFY] impl=r3/winograd_ps_xs N=243 tile=8 status=PASS mismatches=0/243 err_ratio=0.000000 tol=1.0e-03 max_abs=3.844e-06 max_rel=5.195e-06
 [PLAN  ] stages_npu=1 stages_cpu=4 (the leading 4 stage(s) have t below the 32-byte DataCopy floor and run on the host)

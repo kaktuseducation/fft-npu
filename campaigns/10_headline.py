@@ -26,6 +26,7 @@ import argparse
 import csv
 import os
 import re
+import statistics
 import subprocess
 import sys
 
@@ -91,6 +92,59 @@ def run_kernel(root, proj, variant, tile, min_t, runs, setenv):
     return sh(full, timeout=900)
 
 
+def cgroup_threads():
+    """The thread count the container is allowed, the way run_matrix.sh reads it.
+
+    nproc reports the host's CPUs, which is not what the container may use;
+    the quota is. The matrix runner derives OMP_NUM_THREADS the same way, and
+    a host stage measured under a different count is not comparable with the
+    table it is supposed to reproduce.
+    """
+    try:
+        with open("/sys/fs/cgroup/cpu.max") as f:
+            quota, period = f.read().split()
+        if quota != "max":
+            n = int(quota) // int(period)
+            if n >= 1:
+                return n
+    except (OSError, ValueError):
+        pass
+    try:
+        with open("/sys/fs/cgroup/cpu/cpu.cfs_quota_us") as f:
+            quota = int(f.read().strip())
+        with open("/sys/fs/cgroup/cpu/cpu.cfs_period_us") as f:
+            period = int(f.read().strip())
+        if quota > 0 and period > 0:
+            n = quota // period
+            if n >= 1:
+                return n
+    except (OSError, ValueError):
+        pass
+    return os.cpu_count() or 1
+
+
+def set_omp(mode, threads):
+    """Put the OpenMP environment into the state the table was measured in."""
+    os.environ["OMP_NUM_THREADS"] = str(threads)
+    if mode == "close":
+        os.environ["OMP_PROC_BIND"] = "close"
+        os.environ["OMP_PLACES"] = "cores"
+    else:
+        os.environ["OMP_PROC_BIND"] = "false"
+        os.environ.pop("OMP_PLACES", None)
+
+
+def measure_cell(root, proj, variant, tile, min_t, runs, setenv, mode, threads):
+    """One cell under one binding mode; returns the median total_us."""
+    set_omp(mode, threads)
+    vals = []
+    for _ in range(3):
+        out = run_kernel(root, proj, variant, tile, min_t, runs, setenv)
+        for m in RUN_RE.finditer(out):
+            vals.append(float(m.group(5)))
+    return statistics.median(vals) if vals else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=os.path.join(HERE, ".."))
@@ -101,6 +155,12 @@ def main():
     ap.add_argument("--torch-python", default=os.environ.get(
         "TORCH_PY", "/home/ma-user/anaconda3/envs/PyTorch-2.10.0/bin/python"))
     ap.add_argument("--skip-torch-npu", action="store_true")
+    ap.add_argument("--omp-threads", type=int, default=0,
+                    help="OpenMP threads; 0 = read the cgroup quota, as the "
+                         "matrix runner does")
+    ap.add_argument("--omp-bind", default="auto",
+                    choices=("auto", "close", "false"),
+                    help="OpenMP placement; auto = calibrate as run_matrix.sh")
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
 
@@ -143,6 +203,48 @@ def main():
         return 1
     print("[INFO ] %d lengths, %d kernel processes, %d repeats of every "
           "baseline" % (len(lengths), args.procs, args.repeats))
+
+    # The OpenMP state is part of the protocol, not a detail of the shell.
+    # The matrix runner sets it explicitly, calibrating the binding mode per
+    # machine; a cell with a host stage measured without it is not the cell
+    # the table records. The same calibration is done here.
+    threads = args.omp_threads or cgroup_threads()
+    mode = args.omp_bind
+    if mode == "auto":
+        # The calibration cell must HAVE host stages, as in run_matrix.sh: a
+        # cell without them is insensitive to the binding mode, and a
+        # calibration on such a cell decides nothing. min_t = 1 means every
+        # stage is on the device, min_t = 0 means there is no host part at
+        # all; a host prefix appears from min_t = 8 upwards.
+        cand = [n for n in lengths
+                if str(plan[n]["min_t"]) not in ("0", "1", "")]
+        cal_n = cand[0] if cand else lengths[0]
+        c0 = plan[cal_n]
+        proj0 = c0["project"]
+        v0 = "%s/%s" % (c0["impl"], c0["variant"])
+        # the input has to be generated before the calibration, or the binary
+        # runs on whatever length was left in ./input and refuses it (Rader
+        # needs a prime N, and the file may hold a composite one)
+        gen_data(os.path.join(root, proj0), cal_n, proj0 == "OddFFT")
+        print("[INFO ] calibrating the binding mode on %s %s N=%d "
+              "(min_t=%s)" % (proj0, v0, cal_n, c0["min_t"]))
+        off = measure_cell(root, proj0, v0, c0["tile"], c0["min_t"], 3,
+                           setenv, "false", threads)
+        on = measure_cell(root, proj0, v0, c0["tile"], c0["min_t"], 3,
+                          setenv, "close", threads)
+        print("[INFO ] calibration: unbound %.2f us, bound %.2f us"
+              % (off if off else -1, on if on else -1))
+        mode = "close" if (on is not None and
+                           (off is None or on < off)) else "false"
+    set_omp(mode, threads)
+    print("[INFO ] OpenMP: threads=%d, OMP_PROC_BIND=%s, OMP_PLACES=%s"
+          % (threads, mode, os.environ.get("OMP_PLACES", "<unset>")))
+    with open(os.path.join(camp, "omp_settings.txt"), "w",
+              encoding="utf-8") as f:
+        f.write("omp_num_threads=%d\nomp_proc_bind=%s\nomp_places=%s\n"
+                % (threads, mode, os.environ.get("OMP_PLACES", "<unset>")))
+
+
 
     done = set()
     if os.path.exists(csv_path):

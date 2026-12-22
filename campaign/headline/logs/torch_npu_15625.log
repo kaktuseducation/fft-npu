@@ -6,25 +6,25 @@
   warnings.warn(f"Warning: The {path} owner does not match the current owner.")
 /home/ma-user/anaconda3/envs/PyTorch-2.10.0/lib/python3.12/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.1.0/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
   warnings.warn(f"Warning: The {path} owner does not match the current owner.")
-[W1222 11:43:41.530960773 NPUCachingAllocator.cpp:202] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+[W1222 16:09:40.091406982 NPUCachingAllocator.cpp:202] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
 [INFO ] N=15625 kind=complex64 device=npu:0 runs=10
-TN,15625,524.90,220.68,304.22
-TN,15625,412.58,197.85,214.73
-TN,15625,394.21,192.60,201.61
-TN,15625,398.76,193.17,205.59
-TN,15625,398.59,202.57,196.02
-TN,15625,414.39,192.32,222.07
-TN,15625,429.53,231.71,197.82
-TN,15625,387.59,192.32,195.27
-TN,15625,382.14,188.62,193.52
-TN,15625,381.20,186.52,194.68
-TNF,15625,220.68,220.68,0.00
-TNF,15625,197.85,197.85,0.00
-TNF,15625,192.60,192.60,0.00
-TNF,15625,193.17,193.17,0.00
-TNF,15625,202.57,202.57,0.00
-TNF,15625,192.32,192.32,0.00
-TNF,15625,231.71,231.71,0.00
-TNF,15625,192.32,192.32,0.00
-TNF,15625,188.62,188.62,0.00
-TNF,15625,186.52,186.52,0.00
+TN,15625,475.94,210.84,265.10
+TN,15625,426.81,206.23,220.58
+TN,15625,418.26,211.39,206.87
+TN,15625,402.13,197.77,204.36
+TN,15625,396.79,195.42,201.37
+TN,15625,392.99,192.19,200.80
+TN,15625,394.60,194.31,200.29
+TN,15625,406.59,192.52,214.07
+TN,15625,390.78,193.59,197.19
+TN,15625,395.61,193.52,202.09
+TNF,15625,210.84,210.84,0.00
+TNF,15625,206.23,206.23,0.00
+TNF,15625,211.39,211.39,0.00
+TNF,15625,197.77,197.77,0.00
+TNF,15625,195.42,195.42,0.00
+TNF,15625,192.19,192.19,0.00
+TNF,15625,194.31,194.31,0.00
+TNF,15625,192.52,192.52,0.00
+TNF,15625,193.59,193.59,0.00
+TNF,15625,193.52,193.52,0.00

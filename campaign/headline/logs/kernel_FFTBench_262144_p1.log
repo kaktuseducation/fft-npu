@@ -13,21 +13,21 @@
 [DIT4-PLAN]   stage quarter=65536  tiles=1024   blockDim=40  tiles per core=26
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/10  npu_us=    535.22  cpu_us=   6410.96  total_us=   6946.18
-[RUN   ] 2/10  npu_us=    530.95  cpu_us=   6320.96  total_us=   6851.91
-[RUN   ] 3/10  npu_us=    527.34  cpu_us=   6321.68  total_us=   6849.02
-[RUN   ] 4/10  npu_us=    532.17  cpu_us=   6324.62  total_us=   6856.79
-[RUN   ] 5/10  npu_us=    534.26  cpu_us=   6323.18  total_us=   6857.44
-[RUN   ] 6/10  npu_us=    533.19  cpu_us=   6397.38  total_us=   6930.57
-[RUN   ] 7/10  npu_us=    530.57  cpu_us=   6311.42  total_us=   6841.99
-[RUN   ] 8/10  npu_us=    538.36  cpu_us=   6404.50  total_us=   6942.86
-[RUN   ] 9/10  npu_us=    540.20  cpu_us=   6492.33  total_us=   7032.53
-[RUN   ] 10/10  npu_us=    544.35  cpu_us=   6527.46  total_us=   7071.81
+[RUN   ] 1/10  npu_us=    528.51  cpu_us=   6308.95  total_us=   6837.46
+[RUN   ] 2/10  npu_us=    531.75  cpu_us=   6295.95  total_us=   6827.70
+[RUN   ] 3/10  npu_us=    526.11  cpu_us=   6288.85  total_us=   6814.96
+[RUN   ] 4/10  npu_us=    528.61  cpu_us=   6299.60  total_us=   6828.21
+[RUN   ] 5/10  npu_us=    529.13  cpu_us=   6301.13  total_us=   6830.26
+[RUN   ] 6/10  npu_us=    531.87  cpu_us=   6301.72  total_us=   6833.59
+[RUN   ] 7/10  npu_us=    527.49  cpu_us=   6311.32  total_us=   6838.81
+[RUN   ] 8/10  npu_us=    529.79  cpu_us=   6300.55  total_us=   6830.34
+[RUN   ] 9/10  npu_us=    529.38  cpu_us=   6291.56  total_us=   6820.94
+[RUN   ] 10/10  npu_us=    529.78  cpu_us=   6308.11  total_us=   6837.89
 ----------------------------------------------------------------
-NPU:   avg=534.66 us  min=527.34 us  max=544.35 us
-CPU:   avg=6383.45 us  min=6311.42 us  max=6527.46 us
-Total: avg=6918.11 us  min=6841.99 us  max=7071.81 us
-[RESULT] impl=r4/dit_fsm_xs N=262144 tile=8 npu_us=534.66 cpu_us=6383.45 total_us=6918.11 min_us=6841.99 max_us=7071.81 stages_npu=7 stages_cpu=2
+NPU:   avg=529.25 us  min=526.11 us  max=531.87 us
+CPU:   avg=6300.77 us  min=6288.85 us  max=6311.32 us
+Total: avg=6830.02 us  min=6814.96 us  max=6838.81 us
+[RESULT] impl=r4/dit_fsm_xs N=262144 tile=8 npu_us=529.25 cpu_us=6300.77 total_us=6830.02 min_us=6814.96 max_us=6838.81 stages_npu=7 stages_cpu=2
 ================================================================
 [VERIFY] impl=r4/dit_fsm_xs N=262144 tile=8 status=PASS mismatches=0/262144 err_ratio=0.000000 tol=1.0e-03 max_abs=2.940e-03 max_rel=9.406e-05
 test pass

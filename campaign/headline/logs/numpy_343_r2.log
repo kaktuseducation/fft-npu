@@ -3,20 +3,20 @@
 [BENCH ] twiddles=internal (numpy) — baseline
 ----------------------------------------------------------------
 [WARMUP] 5/5 done
-[RUN   ] 1/10  npu_us=      0.00  cpu_us=     13.51  total_us=     13.51
-[RUN   ] 2/10  npu_us=      0.00  cpu_us=     29.43  total_us=     29.43
-[RUN   ] 3/10  npu_us=      0.00  cpu_us=     19.45  total_us=     19.45
-[RUN   ] 4/10  npu_us=      0.00  cpu_us=     13.70  total_us=     13.70
-[RUN   ] 5/10  npu_us=      0.00  cpu_us=     12.40  total_us=     12.40
-[RUN   ] 6/10  npu_us=      0.00  cpu_us=     11.93  total_us=     11.93
-[RUN   ] 7/10  npu_us=      0.00  cpu_us=     12.29  total_us=     12.29
-[RUN   ] 8/10  npu_us=      0.00  cpu_us=     11.83  total_us=     11.83
-[RUN   ] 9/10  npu_us=      0.00  cpu_us=     11.86  total_us=     11.86
-[RUN   ] 10/10  npu_us=      0.00  cpu_us=     11.65  total_us=     11.65
+[RUN   ] 1/10  npu_us=      0.00  cpu_us=     13.30  total_us=     13.30
+[RUN   ] 2/10  npu_us=      0.00  cpu_us=     14.55  total_us=     14.55
+[RUN   ] 3/10  npu_us=      0.00  cpu_us=     20.23  total_us=     20.23
+[RUN   ] 4/10  npu_us=      0.00  cpu_us=     13.76  total_us=     13.76
+[RUN   ] 5/10  npu_us=      0.00  cpu_us=     12.53  total_us=     12.53
+[RUN   ] 6/10  npu_us=      0.00  cpu_us=     12.28  total_us=     12.28
+[RUN   ] 7/10  npu_us=      0.00  cpu_us=     12.45  total_us=     12.45
+[RUN   ] 8/10  npu_us=      0.00  cpu_us=     11.80  total_us=     11.80
+[RUN   ] 9/10  npu_us=      0.00  cpu_us=     11.84  total_us=     11.84
+[RUN   ] 10/10  npu_us=      0.00  cpu_us=     11.64  total_us=     11.64
 ----------------------------------------------------------------
 NPU:   avg=0.00 us  min=0.00 us  max=0.00 us
-CPU:   avg=14.80 us  min=11.65 us  max=29.43 us
-Total: avg=14.80 us  min=11.65 us  max=29.43 us
-[RESULT] impl=numpy/fft N=343 tile=0 npu_us=0.00 cpu_us=14.80 total_us=14.80 min_us=11.65 max_us=29.43 stages_npu=0 stages_cpu=0
+CPU:   avg=13.44 us  min=11.64 us  max=20.23 us
+Total: avg=13.44 us  min=11.64 us  max=20.23 us
+[RESULT] impl=numpy/fft N=343 tile=0 npu_us=0.00 cpu_us=13.44 total_us=13.44 min_us=11.64 max_us=20.23 stages_npu=0 stages_cpu=0
 [VERIFY] impl=numpy/fft N=343 tile=0 status=PASS mismatches=0/343 err_ratio=0.000000 tol=1.0e-03 max_abs=1.267e-06 max_rel=8.669e-07
 ================================================================

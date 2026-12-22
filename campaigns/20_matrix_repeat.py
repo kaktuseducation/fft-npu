@@ -42,6 +42,39 @@ def find_root(start):
     return os.path.abspath(start)
 
 
+def cgroup_threads():
+    """The thread count the container is allowed, the way run_matrix.sh reads it.
+
+    Without this the OpenMP runtime takes nproc, which on this instance is the
+    host's count, and lays that many threads on a quota of a quarter of it:
+    the cells with a host stage then measure several times slower than the
+    same cell measured under the matrix protocol, and the campaign measures
+    the oversubscription instead of the cell.
+    """
+    for path, fmt in (("/sys/fs/cgroup/cpu.max", "v2"),
+                      ("/sys/fs/cgroup/cpu/cpu.cfs_quota_us", "v1")):
+        try:
+            if fmt == "v2":
+                with open(path) as f:
+                    quota, period = f.read().split()
+                if quota == "max":
+                    continue
+                n = int(quota) // int(period)
+            else:
+                with open(path) as f:
+                    quota = int(f.read().strip())
+                with open("/sys/fs/cgroup/cpu/cpu.cfs_period_us") as f:
+                    period = int(f.read().strip())
+                if quota <= 0:
+                    continue
+                n = quota // period
+            if n >= 1:
+                return n
+        except (OSError, ValueError):
+            continue
+    return os.cpu_count() or 1
+
+
 def setenv_path():
     for name in ("ASCEND_INSTALL_PATH", "ASCEND_HOME_PATH"):
         v = os.environ.get(name)
@@ -96,6 +129,11 @@ def main():
     ap.add_argument("--runs", type=int, default=3, help="timed runs per process")
     ap.add_argument("--project", default="both", choices=["OddFFT", "FFTBench", "both"])
     ap.add_argument("--limit", type=int, default=0, help="only the first N cells")
+    ap.add_argument("--omp-threads", type=int, default=0,
+                    help="OpenMP threads; 0 = read the cgroup quota, as the "
+                         "matrix runner does")
+    ap.add_argument("--omp-bind", default="false", choices=("false", "close"),
+                    help="OpenMP placement for the whole campaign")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
@@ -108,6 +146,21 @@ def main():
         print("[ERROR] the CANN setenv.bash was not found -- cannot run the kernels")
         return 1
     print("[INFO ] CANN: %s" % setenv)
+
+    # The OpenMP state is part of the protocol. The matrix runner sets it
+    # explicitly (threads from the cgroup quota, placement calibrated per
+    # machine); this campaign now does the same, so that the numbers it
+    # produces are comparable with the table it is meant to describe.
+    threads = args.omp_threads or cgroup_threads()
+    os.environ["OMP_NUM_THREADS"] = str(threads)
+    if args.omp_bind == "close":
+        os.environ["OMP_PROC_BIND"] = "close"
+        os.environ["OMP_PLACES"] = "cores"
+    else:
+        os.environ["OMP_PROC_BIND"] = "false"
+        os.environ.pop("OMP_PLACES", None)
+    print("[INFO ] OpenMP: threads=%d, OMP_PROC_BIND=%s, OMP_PLACES=%s"
+          % (threads, args.omp_bind, os.environ.get("OMP_PLACES", "<unset>")))
 
     projects = ["OddFFT", "FFTBench"] if args.project == "both" else [args.project]
     binaries = {"OddFFT": "build/oddfft", "FFTBench": "build/ascendc_kernels_bbit"}

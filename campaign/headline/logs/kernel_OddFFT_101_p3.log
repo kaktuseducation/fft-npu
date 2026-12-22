@@ -6,21 +6,21 @@
 [RADER ] N=101 (prime)  L=100  M=256  g=2  g^-1=51  inner radix=4  inner stages=4 (npu=1 cpu=3) x2 per call
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/10  npu_us=    404.09  cpu_us=   4908.70  total_us=   5312.79
-[RUN   ] 2/10  npu_us=    333.47  cpu_us=   4644.54  total_us=   4978.01
-[RUN   ] 3/10  npu_us=    349.14  cpu_us=   4963.43  total_us=   5312.57
-[RUN   ] 4/10  npu_us=    373.54  cpu_us=   8572.55  total_us=   8946.10
-[RUN   ] 5/10  npu_us=    440.53  cpu_us=   9341.96  total_us=   9782.49
-[RUN   ] 6/10  npu_us=    887.72  cpu_us=   7807.58  total_us=   8695.30
-[RUN   ] 7/10  npu_us=    557.50  cpu_us=   7723.88  total_us=   8281.38
-[RUN   ] 8/10  npu_us=    371.93  cpu_us=   8038.21  total_us=   8410.14
-[RUN   ] 9/10  npu_us=    431.64  cpu_us=   9334.24  total_us=   9765.88
-[RUN   ] 10/10  npu_us=    426.17  cpu_us=   7860.86  total_us=   8287.03
+[RUN   ] 1/10  npu_us=    375.87  cpu_us=    396.57  total_us=    772.45
+[RUN   ] 2/10  npu_us=    288.48  cpu_us=    225.37  total_us=    513.85
+[RUN   ] 3/10  npu_us=    296.90  cpu_us=    221.79  total_us=    518.69
+[RUN   ] 4/10  npu_us=    290.93  cpu_us=    230.74  total_us=    521.67
+[RUN   ] 5/10  npu_us=    299.41  cpu_us=    225.53  total_us=    524.94
+[RUN   ] 6/10  npu_us=    294.55  cpu_us=    211.81  total_us=    506.36
+[RUN   ] 7/10  npu_us=    315.10  cpu_us=    269.31  total_us=    584.41
+[RUN   ] 8/10  npu_us=    292.91  cpu_us=    871.05  total_us=   1163.96
+[RUN   ] 9/10  npu_us=    286.44  cpu_us=    215.71  total_us=    502.15
+[RUN   ] 10/10  npu_us=    285.26  cpu_us=    212.41  total_us=    497.67
 ----------------------------------------------------------------
-NPU:   avg=457.57 us  min=333.47 us  max=887.72 us
-CPU:   avg=7319.60 us  min=4644.54 us  max=9341.96 us
-Total: avg=7777.17 us  min=4978.01 us  max=9782.49 us
-[RESULT] impl=rad/rader_r4_psm_xs N=101 tile=352 npu_us=457.57 cpu_us=7319.60 total_us=7777.17 min_us=4978.01 max_us=9782.49 stages_npu=1 stages_cpu=3
+NPU:   avg=302.59 us  min=285.26 us  max=375.87 us
+CPU:   avg=308.03 us  min=211.81 us  max=871.05 us
+Total: avg=610.62 us  min=497.67 us  max=1163.96 us
+[RESULT] impl=rad/rader_r4_psm_xs N=101 tile=352 npu_us=302.59 cpu_us=308.03 total_us=610.62 min_us=497.67 max_us=1163.96 stages_npu=1 stages_cpu=3
 ================================================================
 [VERIFY] impl=rad/rader_r4_psm_xs N=101 tile=352 status=PASS mismatches=0/101 err_ratio=0.000000 tol=1.0e-03 max_abs=3.016e-06 max_rel=8.190e-07
 [PLAN  ] stages_npu=1 stages_cpu=3 (the leading 3 stage(s) have t below the 32-byte DataCopy floor and run on the host)

@@ -1,4 +1,4 @@
-[WARNING] CORE(296765,ffff86cc1020,python3):2026-12-22-11:44:00.577.253 [mindspore/core/utils/ms_context.cc:547] GetJitLevel] Set jit level to O2 for rank table startup method.
+[WARNING] CORE(2645814,ffff9239d020,python3):2026-12-22-16:09:58.973.740 [mindspore/core/utils/ms_context.cc:547] GetJitLevel] Set jit level to O2 for rank table startup method.
 /home/ma-user/anaconda3/envs/ms/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
   setattr(self, word, getattr(machar, word).flat[0])
 /home/ma-user/anaconda3/envs/ms/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
@@ -7,8 +7,9 @@
   setattr(self, word, getattr(machar, word).flat[0])
 /home/ma-user/anaconda3/envs/ms/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
   return self._float_to_str(self.smallest_subnormal)
-[WARNING] ME(296765:281472943263776,MainProcess):2026-12-22-11:44:15.446.000 [mindspore/context.py:1343] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
-[WARNING] ME(296765:281472943263776,MainProcess):2026-12-22-11:44:15.447.000 [mindspore/context.py:1343] For 'context.set_context', the parameter 'device_id' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(2645814:281473135005728,MainProcess):2026-12-22-16:10:12.755.000 [mindspore/context.py:1343] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(2645814:281473135005728,MainProcess):2026-12-22-16:10:12.756.000 [mindspore/context.py:1343] For 'context.set_context', the parameter 'device_id' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] DEVICE(2645814,ffff9239d020,python3):2026-12-22-16:10:13.311.553 [mindspore/ccsrc/plugin/ascend/res_manager/mem_manager/ascend_memory_adapter.cc:158] Initialize] Free memory size is less than half of total memory size.Device 0 Device MOC total size:65452113920 Device MOC free size:3980894208 may be other processes occupying this card, check as: ps -ef|grep python
 ================================================================
 [BENCH ] impl=mindspore/fft  N=16807  tile=0  warmup=5  runs=10
 [BENCH ] op=mindspore.ops.fft  device=Ascend:0  dtype=complex64
@@ -16,22 +17,22 @@
 [BENCH ] twiddles=internal (mindspore) - vendor baseline
 ----------------------------------------------------------------
 [WARMUP] 5/5 done
-[RUN   ] 1/10  npu_us=   1337.67  cpu_us=    589.08  total_us=   1926.75
-[RUN   ] 2/10  npu_us=   1156.65  cpu_us=    336.54  total_us=   1493.19
-[RUN   ] 3/10  npu_us=   1163.57  cpu_us=    334.87  total_us=   1498.44
-[RUN   ] 4/10  npu_us=   1180.96  cpu_us=    302.68  total_us=   1483.64
-[RUN   ] 5/10  npu_us=   1153.79  cpu_us=    307.75  total_us=   1461.54
-[RUN   ] 6/10  npu_us=   1198.08  cpu_us=    312.50  total_us=   1510.57
-[RUN   ] 7/10  npu_us=   1115.89  cpu_us=    287.27  total_us=   1403.16
-[RUN   ] 8/10  npu_us=   1143.02  cpu_us=    285.50  total_us=   1428.52
-[RUN   ] 9/10  npu_us=   1114.47  cpu_us=    298.78  total_us=   1413.25
-[RUN   ] 10/10  npu_us=   1118.17  cpu_us=    287.00  total_us=   1405.17
+[RUN   ] 1/10  npu_us=   1411.08  cpu_us=    770.40  total_us=   2181.48
+[RUN   ] 2/10  npu_us=   1155.84  cpu_us=    378.24  total_us=   1534.08
+[RUN   ] 3/10  npu_us=   1182.71  cpu_us=    339.68  total_us=   1522.39
+[RUN   ] 4/10  npu_us=   1220.83  cpu_us=    319.83  total_us=   1540.66
+[RUN   ] 5/10  npu_us=   1151.54  cpu_us=    318.77  total_us=   1470.31
+[RUN   ] 6/10  npu_us=   1129.60  cpu_us=    320.43  total_us=   1450.03
+[RUN   ] 7/10  npu_us=   1155.69  cpu_us=    291.11  total_us=   1446.80
+[RUN   ] 8/10  npu_us=   1150.09  cpu_us=    315.14  total_us=   1465.23
+[RUN   ] 9/10  npu_us=   1153.55  cpu_us=    311.23  total_us=   1464.78
+[RUN   ] 10/10  npu_us=   1166.70  cpu_us=    292.38  total_us=   1459.08
 ----------------------------------------------------------------
-H2D:   avg=129.09 us  min=123.10 us  max=144.57 us
-NPU:   avg=1168.22 us  min=1114.47 us  max=1337.67 us
-D2H:   avg=205.11 us  min=159.72 us  max=465.03 us
-CPU:   avg=334.20 us  (h2d+d2h)
-Total: avg=1502.42 us  min=1403.16 us  max=1926.75 us  sd=154.55
-[RESULT] impl=mindspore/fft N=16807 tile=0 npu_us=1168.22 cpu_us=334.20 total_us=1502.42 min_us=1403.16 max_us=1926.75 stages_npu=0 stages_cpu=0
+H2D:   avg=139.53 us  min=124.74 us  max=177.91 us
+NPU:   avg=1187.76 us  min=1129.60 us  max=1411.08 us
+D2H:   avg=226.19 us  min=157.25 us  max=645.66 us
+CPU:   avg=365.72 us  (h2d+d2h)
+Total: avg=1553.48 us  min=1446.80 us  max=2181.48 us  sd=223.47
+[RESULT] impl=mindspore/fft N=16807 tile=0 npu_us=1187.76 cpu_us=365.72 total_us=1553.48 min_us=1446.80 max_us=2181.48 stages_npu=0 stages_cpu=0
 [VERIFY] impl=mindspore/fft N=16807 tile=0 status=PASS mismatches=0/16807 err_ratio=0.000000 tol=1.0e-03 max_abs=5.118e-05 max_rel=1.304e-05
 ================================================================

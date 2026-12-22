@@ -5,21 +5,21 @@
 ----------------------------------------------------------------
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/10  npu_us=    285.42  cpu_us=   4696.21  total_us=   4981.63
-[RUN   ] 2/10  npu_us=    160.52  cpu_us=   5240.87  total_us=   5401.39
-[RUN   ] 3/10  npu_us=    153.54  cpu_us=   4690.21  total_us=   4843.75
-[RUN   ] 4/10  npu_us=    150.48  cpu_us=   6294.04  total_us=   6444.52
-[RUN   ] 5/10  npu_us=    168.43  cpu_us=   5134.87  total_us=   5303.30
-[RUN   ] 6/10  npu_us=    266.11  cpu_us=  35397.87  total_us=  35663.99
-[RUN   ] 7/10  npu_us=    294.28  cpu_us=   5136.22  total_us=   5430.50
-[RUN   ] 8/10  npu_us=    178.88  cpu_us=   5442.44  total_us=   5621.33
-[RUN   ] 9/10  npu_us=    171.50  cpu_us=   5264.82  total_us=   5436.32
-[RUN   ] 10/10  npu_us=    204.40  cpu_us=   4903.05  total_us=   5107.45
+[RUN   ] 1/10  npu_us=    136.12  cpu_us=    703.87  total_us=    840.00
+[RUN   ] 2/10  npu_us=    141.64  cpu_us=    700.12  total_us=    841.77
+[RUN   ] 3/10  npu_us=    119.38  cpu_us=    689.13  total_us=    808.51
+[RUN   ] 4/10  npu_us=    138.71  cpu_us=    692.89  total_us=    831.61
+[RUN   ] 5/10  npu_us=    130.13  cpu_us=    743.15  total_us=    873.29
+[RUN   ] 6/10  npu_us=    134.32  cpu_us=    720.58  total_us=    854.90
+[RUN   ] 7/10  npu_us=    143.09  cpu_us=    751.91  total_us=    895.01
+[RUN   ] 8/10  npu_us=    123.50  cpu_us=    723.38  total_us=    846.88
+[RUN   ] 9/10  npu_us=    128.04  cpu_us=    719.10  total_us=    847.14
+[RUN   ] 10/10  npu_us=    153.82  cpu_us=    714.22  total_us=    868.05
 ----------------------------------------------------------------
-NPU:   avg=203.36 us  min=150.48 us  max=294.28 us
-CPU:   avg=8220.06 us  min=4690.21 us  max=35397.87 us
-Total: avg=8423.42 us  min=4843.75 us  max=35663.99 us
-[RESULT] impl=r3/sym_psm_xs N=19683 tile=352 npu_us=203.36 cpu_us=8220.06 total_us=8423.42 min_us=4843.75 max_us=35663.99 stages_npu=5 stages_cpu=4
+NPU:   avg=134.88 us  min=119.38 us  max=153.82 us
+CPU:   avg=715.84 us  min=689.13 us  max=751.91 us
+Total: avg=850.71 us  min=808.51 us  max=895.01 us
+[RESULT] impl=r3/sym_psm_xs N=19683 tile=352 npu_us=134.88 cpu_us=715.84 total_us=850.71 min_us=808.51 max_us=895.01 stages_npu=5 stages_cpu=4
 ================================================================
 [VERIFY] impl=r3/sym_psm_xs N=19683 tile=352 status=PASS mismatches=0/19683 err_ratio=0.000000 tol=1.0e-03 max_abs=7.667e-05 max_rel=1.038e-05
 [PLAN  ] stages_npu=5 stages_cpu=4 (the leading 4 stage(s) have t below the 32-byte DataCopy floor and run on the host)
