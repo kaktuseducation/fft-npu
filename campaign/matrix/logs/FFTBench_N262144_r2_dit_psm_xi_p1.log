@@ -5,14 +5,14 @@
 ----------------------------------------------------------------
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/3  npu_us=   3249.68  cpu_us=  31763.78  total_us=  35013.46
-[RUN   ] 2/3  npu_us=   3256.41  cpu_us=  31639.09  total_us=  34895.50
-[RUN   ] 3/3  npu_us=   3241.06  cpu_us=  32800.25  total_us=  36041.31
+[RUN   ] 1/3  npu_us=   3193.73  cpu_us=  31243.87  total_us=  34437.60
+[RUN   ] 2/3  npu_us=   3184.25  cpu_us=  31315.75  total_us=  34500.00
+[RUN   ] 3/3  npu_us=   3203.35  cpu_us=  31241.28  total_us=  34444.63
 ----------------------------------------------------------------
-NPU:   avg=3249.05 us  min=3241.06 us  max=3256.41 us
-CPU:   avg=32067.71 us  min=31639.09 us  max=32800.25 us
-Total: avg=35316.76 us  min=34895.50 us  max=36041.31 us
-[RESULT] impl=r2/dit_psm_xi N=262144 tile=512 npu_us=3249.05 cpu_us=32067.71 total_us=35316.76 min_us=34895.50 max_us=36041.31 stages_npu=9 stages_cpu=9
+NPU:   avg=3193.77 us  min=3184.25 us  max=3203.35 us
+CPU:   avg=31266.97 us  min=31241.28 us  max=31315.75 us
+Total: avg=34460.74 us  min=34437.60 us  max=34500.00 us
+[RESULT] impl=r2/dit_psm_xi N=262144 tile=512 npu_us=3193.77 cpu_us=31266.97 total_us=34460.74 min_us=34437.60 max_us=34500.00 stages_npu=9 stages_cpu=9
 ================================================================
 [VERIFY] impl=r2/dit_psm_xi N=262144 tile=512 status=PASS mismatches=0/262144 err_ratio=0.000000 tol=1.0e-03 max_abs=3.020e-03 max_rel=7.152e-05
 test pass

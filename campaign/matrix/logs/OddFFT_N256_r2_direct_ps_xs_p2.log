@@ -5,13 +5,15 @@
 ----------------------------------------------------------------
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/3  npu_us=     93.88  cpu_us=   6714.34  total_us=   6808.22
-[RUN   ] 2/3  npu_us=     79.60  cpu_us=   5332.72  total_us=   5412.32
-[RUN   ] 3/3  npu_us=     65.29  cpu_us=   5701.63  total_us=   5766.92
+[RUN   ] 1/3  npu_us=     66.90  cpu_us=   5851.24  total_us=   5918.14
+[RUN   ] 2/3  npu_us=    108.28  cpu_us=   5600.83  total_us=   5709.11
+[RUN   ] 3/3  npu_us=     77.68  cpu_us=   6024.93  total_us=   6102.61
 ----------------------------------------------------------------
-NPU:   avg=79.59 us  min=65.29 us  max=93.88 us
-CPU:   avg=5916.23 us  min=5332.72 us  max=6714.34 us
-Total: avg=5995.82 us  min=5412.32 us  max=6808.22 us
-[RESULT] impl=r2/direct_ps_xs N=256 tile=352 npu_us=79.59 cpu_us=5916.23 total_us=5995.82 min_us=5412.32 max_us=6808.22 stages_npu=2 stages_cpu=6
+NPU:   avg=84.29 us  min=66.90 us  max=108.28 us
+CPU:   avg=5825.66 us  min=5600.83 us  max=6024.93 us
+Total: avg=5909.95 us  min=5709.11 us  max=6102.61 us
+[RESULT] impl=r2/direct_ps_xs N=256 tile=352 npu_us=84.29 cpu_us=5825.66 total_us=5909.95 min_us=5709.11 max_us=6102.61 stages_npu=2 stages_cpu=6
 ================================================================
-[VERIFY] impl=r2/direct_ps_xs N=256 tile=352 status=NO_OUTPUT (output_x.bin not read) — the variant gave no result
+[VERIFY] impl=r2/direct_ps_xs N=256 tile=352 status=PASS mismatches=0/256 err_ratio=0.000000 tol=1.0e-03 max_abs=4.046e-06 max_rel=1.004e-06
+[PLAN  ] stages_npu=2 stages_cpu=6 (the leading 6 stage(s) have t below the 32-byte DataCopy floor and run on the host)
+test pass

@@ -213,6 +213,10 @@ def main():
                     print("[INFO ] limit reached")
                     fh.close()
                     return 0
+                print("[CELL ] %d  %s N=%s %s/%s tile=%s"
+                      % (total_cells, proj, n, r["impl"].strip(),
+                         r["variant"].strip(), r["tile"].strip()))
+                sys.stdout.flush()
                 variant = "%s/%s" % (r["impl"].strip(), r["variant"].strip())
                 tile = r["tile"].strip()
                 min_t = r["min_t"].strip() if proj == "OddFFT" else None
@@ -244,6 +248,7 @@ def main():
                         print("[WARN ] no [RUN] line for %s %s p%d (see %s)" %
                               (proj, variant, p, log_path))
                     fh.flush()
+                    sys.stdout.flush()
                     # The pair (cell, process) counts as done only when this
                     # process has actually finished it. Marking the last
                     # process number for the whole cell would make the resume

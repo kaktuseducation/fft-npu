@@ -5,14 +5,14 @@
 ----------------------------------------------------------------
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/3  npu_us=     89.72  cpu_us=   4231.04  total_us=   4320.76
-[RUN   ] 2/3  npu_us=    123.11  cpu_us=   5474.55  total_us=   5597.66
-[RUN   ] 3/3  npu_us=    207.10  cpu_us=   5189.74  total_us=   5396.84
+[RUN   ] 1/3  npu_us=     87.47  cpu_us=   1876.64  total_us=   1964.11
+[RUN   ] 2/3  npu_us=     92.28  cpu_us=   1866.19  total_us=   1958.47
+[RUN   ] 3/3  npu_us=     90.08  cpu_us=   1843.96  total_us=   1934.04
 ----------------------------------------------------------------
-NPU:   avg=139.98 us  min=89.72 us  max=207.10 us
-CPU:   avg=4965.11 us  min=4231.04 us  max=5474.55 us
-Total: avg=5105.09 us  min=4320.76 us  max=5597.66 us
-[RESULT] impl=r3/sym_ps_xs N=2187 tile=352 npu_us=139.98 cpu_us=4965.11 total_us=5105.09 min_us=4320.76 max_us=5597.66 stages_npu=3 stages_cpu=4
+NPU:   avg=89.94 us  min=87.47 us  max=92.28 us
+CPU:   avg=1862.27 us  min=1843.96 us  max=1876.64 us
+Total: avg=1952.21 us  min=1934.04 us  max=1964.11 us
+[RESULT] impl=r3/sym_ps_xs N=2187 tile=352 npu_us=89.94 cpu_us=1862.27 total_us=1952.21 min_us=1934.04 max_us=1964.11 stages_npu=3 stages_cpu=4
 ================================================================
 [VERIFY] impl=r3/sym_ps_xs N=2187 tile=352 status=PASS mismatches=0/2187 err_ratio=0.000000 tol=1.0e-03 max_abs=1.573e-05 max_rel=1.918e-05
 [PLAN  ] stages_npu=3 stages_cpu=4 (the leading 4 stage(s) have t below the 32-byte DataCopy floor and run on the host)

@@ -1,20 +1,20 @@
 [INFO] ACL initialized, deviceId=0
 ================================================================
-[BENCH ] impl=rad/rader_r4_psm_xs  N=101  tile=352  warmup=2  runs=3
-[BENCH ] twiddles=precomputed (npu=table, cpu=table:3 stage(s)) — the trigonometry is outside the timing on both sides
+[BENCH ] impl=rad/rader_r4_psm_xs  N=211  tile=352  warmup=2  runs=3
+[BENCH ] twiddles=precomputed (npu=table, cpu=table:4 stage(s)) — the trigonometry is outside the timing on both sides
 ----------------------------------------------------------------
-[RADER ] N=101 (prime)  L=100  M=256  g=2  g^-1=51  inner radix=4  inner stages=4 (npu=1 cpu=3) x2 per call
+[RADER ] N=211 (prime)  L=210  M=512  g=2  g^-1=106  inner radix=4  inner stages=5 (npu=1 cpu=4) x2 per call
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/3  npu_us=    381.91  cpu_us=   4312.73  total_us=   4694.64
-[RUN   ] 2/3  npu_us=    333.44  cpu_us=   4292.84  total_us=   4626.28
-[RUN   ] 3/3  npu_us=    345.73  cpu_us=   3796.08  total_us=   4141.82
+[RUN   ] 1/3  npu_us=    295.93  cpu_us=    318.01  total_us=    613.94
+[RUN   ] 2/3  npu_us=    282.52  cpu_us=    303.90  total_us=    586.42
+[RUN   ] 3/3  npu_us=    306.56  cpu_us=    312.87  total_us=    619.43
 ----------------------------------------------------------------
-NPU:   avg=353.70 us  min=333.44 us  max=381.91 us
-CPU:   avg=4133.88 us  min=3796.08 us  max=4312.73 us
-Total: avg=4487.58 us  min=4141.82 us  max=4694.64 us
-[RESULT] impl=rad/rader_r4_psm_xs N=101 tile=352 npu_us=353.70 cpu_us=4133.88 total_us=4487.58 min_us=4141.82 max_us=4694.64 stages_npu=1 stages_cpu=3
+NPU:   avg=295.00 us  min=282.52 us  max=306.56 us
+CPU:   avg=311.59 us  min=303.90 us  max=318.01 us
+Total: avg=606.60 us  min=586.42 us  max=619.43 us
+[RESULT] impl=rad/rader_r4_psm_xs N=211 tile=352 npu_us=295.00 cpu_us=311.59 total_us=606.60 min_us=586.42 max_us=619.43 stages_npu=1 stages_cpu=4
 ================================================================
-[VERIFY] impl=rad/rader_r4_psm_xs N=101 tile=352 status=PASS mismatches=0/101 err_ratio=0.000000 tol=1.0e-03 max_abs=3.016e-06 max_rel=8.190e-07
-[PLAN  ] stages_npu=1 stages_cpu=3 (the leading 3 stage(s) have t below the 32-byte DataCopy floor and run on the host)
+[VERIFY] impl=rad/rader_r4_psm_xs N=211 tile=352 status=PASS mismatches=0/211 err_ratio=0.000000 tol=1.0e-03 max_abs=4.863e-06 max_rel=5.695e-06
+[PLAN  ] stages_npu=1 stages_cpu=4 (the leading 4 stage(s) have t below the 32-byte DataCopy floor and run on the host)
 test pass

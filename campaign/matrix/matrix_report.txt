@@ -1,0 +1,21 @@
+====================================================================================================
+PER-CELL UNCERTAINTY (OddFFT)
+====================================================================================================
+cells measured      : 1408
+cv, median / p90    : 6.1% / 70.5%
+cv, max             : 185.5%
+cells with cv > 20% : 414 (29%)
+
+verdicts, from /home/ma-user/work/newinstance_package/24SF03451-FFT-NPU/OddFFT/output/matrix_final.csv
+cells whose value was replaced by the median of the repeats: 1193 of 1265
+
+axis                       single draw            repeated medians       verdict
+----------------------------------------------------------------------------------------------------
+butterfly algorithm        sym (162 wins)         sym (162 wins)         unchanged
+scheme / structural varian dit_r4 (216 wins)      dit_r4 (216 wins)      unchanged
+cores                      40 (594 wins)          40 (594 wins)          unchanged
+tile width                 352 (396 wins)         352 (396 wins)         unchanged
+host-prefix threshold      64 (396 wins)          64 (396 wins)          unchanged
+
+written: /home/ma-user/work/newinstance_package/24SF03451-FFT-NPU/campaign/matrix/cell_uncertainty.csv
+written: /home/ma-user/work/newinstance_package/24SF03451-FFT-NPU/campaign/matrix/verdicts_uncertainty.md

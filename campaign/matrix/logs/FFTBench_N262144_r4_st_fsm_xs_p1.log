@@ -5,14 +5,14 @@
 ----------------------------------------------------------------
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/3  npu_us=    136.94  cpu_us=  20070.63  total_us=  20207.57
-[RUN   ] 2/3  npu_us=    135.57  cpu_us=  20029.18  total_us=  20164.75
-[RUN   ] 3/3  npu_us=    160.78  cpu_us=  20257.27  total_us=  20418.05
+[RUN   ] 1/3  npu_us=    135.65  cpu_us=  19912.05  total_us=  20047.70
+[RUN   ] 2/3  npu_us=    139.25  cpu_us=  19862.94  total_us=  20002.19
+[RUN   ] 3/3  npu_us=    145.87  cpu_us=  20068.85  total_us=  20214.72
 ----------------------------------------------------------------
-NPU:   avg=144.43 us  min=135.57 us  max=160.78 us
-CPU:   avg=20119.02 us  min=20029.18 us  max=20257.27 us
-Total: avg=20263.45 us  min=20164.75 us  max=20418.05 us
-[RESULT] impl=r4/st_fsm_xs N=262144 tile=512 npu_us=144.43 cpu_us=20119.02 total_us=20263.45 min_us=20164.75 max_us=20418.05 stages_npu=4 stages_cpu=5
+NPU:   avg=140.26 us  min=135.65 us  max=145.87 us
+CPU:   avg=19947.95 us  min=19862.94 us  max=20068.85 us
+Total: avg=20088.20 us  min=20002.19 us  max=20214.72 us
+[RESULT] impl=r4/st_fsm_xs N=262144 tile=512 npu_us=140.26 cpu_us=19947.95 total_us=20088.20 min_us=20002.19 max_us=20214.72 stages_npu=4 stages_cpu=5
 ================================================================
 [VERIFY] impl=r4/st_fsm_xs N=262144 tile=512 status=PASS mismatches=0/262144 err_ratio=0.000000 tol=1.0e-03 max_abs=2.940e-03 max_rel=9.406e-05
 test pass

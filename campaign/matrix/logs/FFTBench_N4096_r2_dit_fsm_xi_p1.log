@@ -5,14 +5,14 @@
 ----------------------------------------------------------------
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/3  npu_us=     54.76  cpu_us=    403.25  total_us=    458.01
-[RUN   ] 2/3  npu_us=     53.80  cpu_us=    400.78  total_us=    454.58
-[RUN   ] 3/3  npu_us=     52.39  cpu_us=    399.36  total_us=    451.75
+[RUN   ] 1/3  npu_us=     56.13  cpu_us=    402.82  total_us=    458.95
+[RUN   ] 2/3  npu_us=     60.98  cpu_us=    400.33  total_us=    461.31
+[RUN   ] 3/3  npu_us=     53.95  cpu_us=    399.66  total_us=    453.61
 ----------------------------------------------------------------
-NPU:   avg=53.65 us  min=52.39 us  max=54.76 us
-CPU:   avg=401.13 us  min=399.36 us  max=403.25 us
-Total: avg=454.78 us  min=451.75 us  max=458.01 us
-[RESULT] impl=r2/dit_fsm_xi N=4096 tile=512 npu_us=53.65 cpu_us=401.13 total_us=454.78 min_us=451.75 max_us=458.01 stages_npu=3 stages_cpu=9
+NPU:   avg=57.02 us  min=53.95 us  max=60.98 us
+CPU:   avg=400.94 us  min=399.66 us  max=402.82 us
+Total: avg=457.96 us  min=453.61 us  max=461.31 us
+[RESULT] impl=r2/dit_fsm_xi N=4096 tile=512 npu_us=57.02 cpu_us=400.94 total_us=457.96 min_us=453.61 max_us=461.31 stages_npu=3 stages_cpu=9
 ================================================================
 [VERIFY] impl=r2/dit_fsm_xi N=4096 tile=512 status=PASS mismatches=0/4096 err_ratio=0.000000 tol=1.0e-03 max_abs=2.517e-04 max_rel=3.997e-06
 test pass

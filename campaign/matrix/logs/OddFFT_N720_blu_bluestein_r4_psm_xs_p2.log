@@ -6,14 +6,14 @@
 [BLUE  ] N=720  M=2048 (=next_pow2(2N-1))  inner radix=4  inner stages=6 (npu=2 cpu=4) x2 per call
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/3  npu_us=    545.77  cpu_us=   9943.64  total_us=  10489.42
-[RUN   ] 2/3  npu_us=    642.81  cpu_us=  33611.82  total_us=  34254.63
-[RUN   ] 3/3  npu_us=    614.38  cpu_us=   8290.50  total_us=   8904.89
+[RUN   ] 1/3  npu_us=    413.06  cpu_us=    682.97  total_us=   1096.03
+[RUN   ] 2/3  npu_us=    395.92  cpu_us=    951.13  total_us=   1347.05
+[RUN   ] 3/3  npu_us=    396.47  cpu_us=    661.89  total_us=   1058.36
 ----------------------------------------------------------------
-NPU:   avg=600.99 us  min=545.77 us  max=642.81 us
-CPU:   avg=17281.99 us  min=8290.50 us  max=33611.82 us
-Total: avg=17882.98 us  min=8904.89 us  max=34254.63 us
-[RESULT] impl=blu/bluestein_r4_psm_xs N=720 tile=352 npu_us=600.99 cpu_us=17281.99 total_us=17882.98 min_us=8904.89 max_us=34254.63 stages_npu=2 stages_cpu=4
+NPU:   avg=401.82 us  min=395.92 us  max=413.06 us
+CPU:   avg=765.33 us  min=661.89 us  max=951.13 us
+Total: avg=1167.15 us  min=1058.36 us  max=1347.05 us
+[RESULT] impl=blu/bluestein_r4_psm_xs N=720 tile=352 npu_us=401.82 cpu_us=765.33 total_us=1167.15 min_us=1058.36 max_us=1347.05 stages_npu=2 stages_cpu=4
 ================================================================
 [VERIFY] impl=blu/bluestein_r4_psm_xs N=720 tile=352 status=PASS mismatches=0/720 err_ratio=0.000000 tol=1.0e-03 max_abs=1.240e-05 max_rel=3.647e-05
 [PLAN  ] stages_npu=2 stages_cpu=4 (the leading 4 stage(s) have t below the 32-byte DataCopy floor and run on the host)

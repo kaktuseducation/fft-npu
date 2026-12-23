@@ -7,14 +7,14 @@
 [DIT4-PLAN]   stage quarter=1024   tiles=16     blockDim=16  tiles per core=1
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/3  npu_us=     33.89  cpu_us=    225.00  total_us=    258.89
-[RUN   ] 2/3  npu_us=     30.01  cpu_us=    221.96  total_us=    251.97
-[RUN   ] 3/3  npu_us=     28.17  cpu_us=    221.41  total_us=    249.58
+[RUN   ] 1/3  npu_us=     34.53  cpu_us=    223.12  total_us=    257.65
+[RUN   ] 2/3  npu_us=     33.95  cpu_us=    221.35  total_us=    255.30
+[RUN   ] 3/3  npu_us=     31.93  cpu_us=    220.35  total_us=    252.28
 ----------------------------------------------------------------
-NPU:   avg=30.69 us  min=28.17 us  max=33.89 us
-CPU:   avg=222.79 us  min=221.41 us  max=225.00 us
-Total: avg=253.48 us  min=249.58 us  max=258.89 us
-[RESULT] impl=r4/dit_fsm_xs N=4096 tile=512 npu_us=30.69 cpu_us=222.79 total_us=253.48 min_us=249.58 max_us=258.89 stages_npu=1 stages_cpu=5
+NPU:   avg=33.47 us  min=31.93 us  max=34.53 us
+CPU:   avg=221.61 us  min=220.35 us  max=223.12 us
+Total: avg=255.08 us  min=252.28 us  max=257.65 us
+[RESULT] impl=r4/dit_fsm_xs N=4096 tile=512 npu_us=33.47 cpu_us=221.61 total_us=255.08 min_us=252.28 max_us=257.65 stages_npu=1 stages_cpu=5
 ================================================================
 [VERIFY] impl=r4/dit_fsm_xs N=4096 tile=512 status=PASS mismatches=0/4096 err_ratio=0.000000 tol=1.0e-03 max_abs=2.446e-04 max_rel=3.883e-06
 test pass

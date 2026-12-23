@@ -7,14 +7,14 @@
 [DIT8-PLAN]   stage eighth=8      tiles=1     blockDim=1   tiles per core=1
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/3  npu_us=     27.41  cpu_us=      2.37  total_us=     29.78
-[RUN   ] 2/3  npu_us=     28.58  cpu_us=      2.02  total_us=     30.60
-[RUN   ] 3/3  npu_us=     26.66  cpu_us=      2.01  total_us=     28.67
+[RUN   ] 1/3  npu_us=     29.59  cpu_us=      2.08  total_us=     31.67
+[RUN   ] 2/3  npu_us=     21.36  cpu_us=      1.98  total_us=     23.34
+[RUN   ] 3/3  npu_us=     33.23  cpu_us=      1.80  total_us=     35.03
 ----------------------------------------------------------------
-NPU:   avg=27.55 us  min=26.66 us  max=28.58 us
-CPU:   avg=2.13 us  min=2.01 us  max=2.37 us
-Total: avg=29.68 us  min=28.67 us  max=30.60 us
-[RESULT] impl=r8/dit_fs_xs N=64 tile=8 npu_us=27.55 cpu_us=2.13 total_us=29.68 min_us=28.67 max_us=30.60 stages_npu=1 stages_cpu=1
+NPU:   avg=28.06 us  min=21.36 us  max=33.23 us
+CPU:   avg=1.95 us  min=1.80 us  max=2.08 us
+Total: avg=30.01 us  min=23.34 us  max=35.03 us
+[RESULT] impl=r8/dit_fs_xs N=64 tile=8 npu_us=28.06 cpu_us=1.95 total_us=30.01 min_us=23.34 max_us=35.03 stages_npu=1 stages_cpu=1
 ================================================================
 [VERIFY] impl=r8/dit_fs_xs N=64 tile=8 status=PASS mismatches=0/64 err_ratio=0.000000 tol=1.0e-03 max_abs=1.573e-05 max_rel=6.222e-07
 test pass

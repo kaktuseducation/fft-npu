@@ -6,14 +6,14 @@
 [RADER ] N=1009 (prime)  L=1008  M=2048  g=11  g^-1=367  inner radix=4  inner stages=6 (npu=2 cpu=4) x2 per call
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/3  npu_us=    527.69  cpu_us=  11586.19  total_us=  12113.89
-[RUN   ] 2/3  npu_us=    632.00  cpu_us=  11538.04  total_us=  12170.05
-[RUN   ] 3/3  npu_us=    531.25  cpu_us=  14574.84  total_us=  15106.09
+[RUN   ] 1/3  npu_us=    373.38  cpu_us=    586.15  total_us=    959.53
+[RUN   ] 2/3  npu_us=    378.03  cpu_us=    604.07  total_us=    982.10
+[RUN   ] 3/3  npu_us=    364.94  cpu_us=    582.80  total_us=    947.74
 ----------------------------------------------------------------
-NPU:   avg=563.65 us  min=527.69 us  max=632.00 us
-CPU:   avg=12566.36 us  min=11538.04 us  max=14574.84 us
-Total: avg=13130.01 us  min=12113.89 us  max=15106.09 us
-[RESULT] impl=rad/rader_r4_ps_xs N=1009 tile=352 npu_us=563.65 cpu_us=12566.36 total_us=13130.01 min_us=12113.89 max_us=15106.09 stages_npu=2 stages_cpu=4
+NPU:   avg=372.12 us  min=364.94 us  max=378.03 us
+CPU:   avg=591.01 us  min=582.80 us  max=604.07 us
+Total: avg=963.13 us  min=947.74 us  max=982.10 us
+[RESULT] impl=rad/rader_r4_ps_xs N=1009 tile=352 npu_us=372.12 cpu_us=591.01 total_us=963.13 min_us=947.74 max_us=982.10 stages_npu=2 stages_cpu=4
 ================================================================
 [VERIFY] impl=rad/rader_r4_ps_xs N=1009 tile=352 status=PASS mismatches=0/1009 err_ratio=0.000000 tol=1.0e-03 max_abs=1.562e-05 max_rel=1.049e-05
 [PLAN  ] stages_npu=2 stages_cpu=4 (the leading 4 stage(s) have t below the 32-byte DataCopy floor and run on the host)

@@ -7,14 +7,14 @@
 [CUBE-PLAN] scheme=cube1 (1 matmul), AIC cores=20, tiles=1, groups=1, launches=3 (repack+matmul+unpack per group), batch=128 columns, matmuls per tile=2 (terms=2 x 1 matmul), scratch=640 KB
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/3  npu_us=     44.21  cpu_us=      2.10  total_us=     46.31
-[RUN   ] 2/3  npu_us=     46.64  cpu_us=      1.95  total_us=     48.59
-[RUN   ] 3/3  npu_us=     44.60  cpu_us=      1.91  total_us=     46.51
+[RUN   ] 1/3  npu_us=     47.91  cpu_us=      2.65  total_us=     50.56
+[RUN   ] 2/3  npu_us=     46.64  cpu_us=      2.30  total_us=     48.94
+[RUN   ] 3/3  npu_us=     48.98  cpu_us=      2.14  total_us=     51.12
 ----------------------------------------------------------------
-NPU:   avg=45.15 us  min=44.21 us  max=46.64 us
-CPU:   avg=1.99 us  min=1.91 us  max=2.10 us
-Total: avg=47.14 us  min=46.31 us  max=48.59 us
-[RESULT] impl=r8/cube1x2_fs_xs N=64 tile=8 npu_us=45.15 cpu_us=1.99 total_us=47.14 min_us=46.31 max_us=48.59 stages_npu=1 stages_cpu=1
+NPU:   avg=47.84 us  min=46.64 us  max=48.98 us
+CPU:   avg=2.36 us  min=2.14 us  max=2.65 us
+Total: avg=50.21 us  min=48.94 us  max=51.12 us
+[RESULT] impl=r8/cube1x2_fs_xs N=64 tile=8 npu_us=47.84 cpu_us=2.36 total_us=50.21 min_us=48.94 max_us=51.12 stages_npu=1 stages_cpu=1
 ================================================================
 [VERIFY] impl=r8/cube1x2_fs_xs N=64 tile=8 status=PASS mismatches=0/64 err_ratio=0.000000 tol=1.0e-03 max_abs=8.214e-03 max_rel=5.499e-04
 test pass

@@ -5,14 +5,14 @@
 ----------------------------------------------------------------
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/3  npu_us=    244.41  cpu_us=   5577.22  total_us=   5821.63
-[RUN   ] 2/3  npu_us=    238.13  cpu_us=   3923.07  total_us=   4161.20
-[RUN   ] 3/3  npu_us=    343.47  cpu_us=   3945.36  total_us=   4288.84
+[RUN   ] 1/3  npu_us=    250.26  cpu_us=   2380.33  total_us=   2630.59
+[RUN   ] 2/3  npu_us=    243.43  cpu_us=   2448.84  total_us=   2692.27
+[RUN   ] 3/3  npu_us=    223.72  cpu_us=   2445.25  total_us=   2668.97
 ----------------------------------------------------------------
-NPU:   avg=275.34 us  min=238.13 us  max=343.47 us
-CPU:   avg=4481.88 us  min=3923.07 us  max=5577.22 us
-Total: avg=4757.22 us  min=4161.20 us  max=5821.63 us
-[RESULT] impl=r3/winograd_ps_xs N=19683 tile=352 npu_us=275.34 cpu_us=4481.88 total_us=4757.22 min_us=4161.20 max_us=5821.63 stages_npu=5 stages_cpu=4
+NPU:   avg=239.14 us  min=223.72 us  max=250.26 us
+CPU:   avg=2424.81 us  min=2380.33 us  max=2448.84 us
+Total: avg=2663.94 us  min=2630.59 us  max=2692.27 us
+[RESULT] impl=r3/winograd_ps_xs N=19683 tile=352 npu_us=239.14 cpu_us=2424.81 total_us=2663.94 min_us=2630.59 max_us=2692.27 stages_npu=5 stages_cpu=4
 ================================================================
 [VERIFY] impl=r3/winograd_ps_xs N=19683 tile=352 status=PASS mismatches=0/19683 err_ratio=0.000000 tol=1.0e-03 max_abs=7.667e-05 max_rel=1.038e-05
 [PLAN  ] stages_npu=5 stages_cpu=4 (the leading 4 stage(s) have t below the 32-byte DataCopy floor and run on the host)

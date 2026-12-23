@@ -13,6 +13,25 @@
 
 ---
 
+## 0-0. Что уже измерено и лежит рядом — каталог `data/`
+
+В архиве лежат **сырые записи** измеренных кампаний, чтобы архив был
+самодостаточным и проверяемым без доступа к инстансу:
+
+| файл | что это |
+|---|---|
+| `data/headline_report.csv` | главная таблица под единым протоколом: 24 длины × 4 реализации (эта работа, MindSpore, NumPy, torch_npu) — это источник таблиц D-3 и D-4 |
+| `data/headline_campaign.csv` | все прогоны главной таблицы (1344 строки), без отбрасывания |
+| `data/host_libs.csv` | NumPy и FFTW 3.3.11 на хосте, N = 262144 — источник таблицы D-5 |
+| `data/alt_campaign.csv` | чередование режимов привязки (2040 строк), 24 потока |
+| `data/torch_npu_probe.json` | замер пути PyTorch/Ascend (с копиями и без) |
+| `data/versions.txt`, `data/omp_settings_headline.txt` | версии окружения и состояние OpenMP в момент измерения |
+
+Полный архив с логами — в публичном репозитории `kaktuseducation/fft-npu`,
+каталог `campaign/`.
+
+---
+
 ## 0. Подготовка — `00_prepare.sh`
 
 ```bash
@@ -133,12 +152,22 @@ python3 21_matrix_report.py --project FFTBench
 относится только к NumPy». После кампании это измерено.
 
 ```bash
-sudo apt-get install -y libfftw3-dev        # FFTW3
-pip install mkl mkl_fft                     # Intel oneMKL
+# FFTW без root: conda-forge, aarch64-сборка, загружается через ctypes
+conda create -n fftwenv -c conda-forge fftw -y
+export FFTW_LIB_DIR=$HOME/anaconda3/envs/fftwenv/lib
+export LD_LIBRARY_PATH=$FFTW_LIB_DIR:$LD_LIBRARY_PATH
 python3 30_host_libs.py --input ../OddFFT/input/input_x.bin --runs 20
 ```
 
-- FFTW грузится через ctypes (сборка не нужна), MKL — из wheels Intel.
+- FFTW грузится через ctypes (сборка не нужна); на инстансе нет sudo, поэтому
+  apt недоступен — используется conda-forge.
+- **Intel oneMKL на aarch64 не существует.** Wheels Intel и пакеты conda-forge
+  существуют только для linux-64, osx-64, win-64 и win-32, так что на этом
+  процессоре измерять нечего: это фиксируется как архитектурное отсутствие,
+  а не как пропущенное измерение. Скрипт честно печатает `SKIP`.
+- Результат на N = 262144 (20 прогонов после 5 прогревов): NumPy 26529.41 µs,
+  FFTW 3.3.11 6879.02 µs — тюнингованная библиотека в 3.86 раза быстрее
+  NumPy, а ядро этой работы на той же длине — 6878.76 µs.
 - Время: секунды. Отсутствующая библиотека помечается как отсутствующая, а не
   подменяется другой: `SKIP` + команда установки.
 - Артефакты: `campaign/host/host_libs.csv`, `host_libs.md`.

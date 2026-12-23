@@ -5,14 +5,14 @@
 ----------------------------------------------------------------
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/3  npu_us=     77.15  cpu_us=      3.10  total_us=     80.25
-[RUN   ] 2/3  npu_us=     76.34  cpu_us=      3.13  total_us=     79.47
-[RUN   ] 3/3  npu_us=     77.06  cpu_us=      3.18  total_us=     80.24
+[RUN   ] 1/3  npu_us=     79.65  cpu_us=      2.84  total_us=     82.49
+[RUN   ] 2/3  npu_us=     70.78  cpu_us=      2.80  total_us=     73.58
+[RUN   ] 3/3  npu_us=     70.33  cpu_us=      2.84  total_us=     73.17
 ----------------------------------------------------------------
-NPU:   avg=76.85 us  min=76.34 us  max=77.15 us
-CPU:   avg=3.14 us  min=3.10 us  max=3.18 us
-Total: avg=79.99 us  min=79.47 us  max=80.25 us
-[RESULT] impl=r2/dit_ps_xs N=64 tile=8 npu_us=76.85 cpu_us=3.14 total_us=79.99 min_us=79.47 max_us=80.25 stages_npu=3 stages_cpu=3
+NPU:   avg=73.59 us  min=70.33 us  max=79.65 us
+CPU:   avg=2.83 us  min=2.80 us  max=2.84 us
+Total: avg=76.41 us  min=73.17 us  max=82.49 us
+[RESULT] impl=r2/dit_ps_xs N=64 tile=8 npu_us=73.59 cpu_us=2.83 total_us=76.41 min_us=73.17 max_us=82.49 stages_npu=3 stages_cpu=3
 ================================================================
 [VERIFY] impl=r2/dit_ps_xs N=64 tile=8 status=PASS mismatches=0/64 err_ratio=0.000000 tol=1.0e-03 max_abs=1.599e-05 max_rel=6.212e-07
 test pass

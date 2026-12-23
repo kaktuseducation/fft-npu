@@ -8,14 +8,14 @@
 [CUBE-PLAN] WARNING: scratch 1122 KB is above the measured healthy range (<= 640 KB) and there are 39 groups — expect a 10-40x slowdown. This is the footprint cliff, not the scheme: use a smaller CUBE_BATCH.
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/3  npu_us= 173322.84  cpu_us=  21638.41  total_us= 194961.25
-[RUN   ] 2/3  npu_us= 172615.55  cpu_us=  21662.24  total_us= 194277.79
-[RUN   ] 3/3  npu_us= 159356.34  cpu_us=  21765.72  total_us= 181122.06
+[RUN   ] 1/3  npu_us= 150834.80  cpu_us=  24399.37  total_us= 175234.17
+[RUN   ] 2/3  npu_us= 163674.69  cpu_us=  22084.89  total_us= 185759.58
+[RUN   ] 3/3  npu_us= 152073.65  cpu_us=  22610.79  total_us= 174684.44
 ----------------------------------------------------------------
-NPU:   avg=168431.58 us  min=159356.34 us  max=173322.84 us
-CPU:   avg=21688.79 us  min=21638.41 us  max=21765.72 us
-Total: avg=190120.36 us  min=181122.06 us  max=194961.25 us
-[RESULT] impl=r8/cube2x3_fs_xs N=262144 tile=512 npu_us=168431.58 cpu_us=21688.79 total_us=190120.36 min_us=181122.06 max_us=194961.25 stages_npu=3 stages_cpu=3
+NPU:   avg=155527.71 us  min=150834.80 us  max=163674.69 us
+CPU:   avg=23031.68 us  min=22084.89 us  max=24399.37 us
+Total: avg=178559.40 us  min=174684.44 us  max=185759.58 us
+[RESULT] impl=r8/cube2x3_fs_xs N=262144 tile=512 npu_us=155527.71 cpu_us=23031.68 total_us=178559.40 min_us=174684.44 max_us=185759.58 stages_npu=3 stages_cpu=3
 ================================================================
 [VERIFY] impl=r8/cube2x3_fs_xs N=262144 tile=512 status=PASS mismatches=0/262144 err_ratio=0.000000 tol=1.0e-03 max_abs=2.610e-03 max_rel=8.437e-05
 test pass

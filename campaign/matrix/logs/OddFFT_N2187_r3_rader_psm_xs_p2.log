@@ -5,14 +5,14 @@
 ----------------------------------------------------------------
 [WARMUP] 1/2 done
 [WARMUP] 2/2 done
-[RUN   ] 1/3  npu_us=    138.30  cpu_us=   5962.90  total_us=   6101.20
-[RUN   ] 2/3  npu_us=    214.26  cpu_us=   4848.09  total_us=   5062.35
-[RUN   ] 3/3  npu_us=    146.27  cpu_us=   5739.87  total_us=   5886.14
+[RUN   ] 1/3  npu_us=    110.50  cpu_us=    124.63  total_us=    235.13
+[RUN   ] 2/3  npu_us=    101.63  cpu_us=    572.85  total_us=    674.48
+[RUN   ] 3/3  npu_us=    103.72  cpu_us=    131.37  total_us=    235.09
 ----------------------------------------------------------------
-NPU:   avg=166.28 us  min=138.30 us  max=214.26 us
-CPU:   avg=5516.95 us  min=4848.09 us  max=5962.90 us
-Total: avg=5683.23 us  min=5062.35 us  max=6101.20 us
-[RESULT] impl=r3/rader_psm_xs N=2187 tile=352 npu_us=166.28 cpu_us=5516.95 total_us=5683.23 min_us=5062.35 max_us=6101.20 stages_npu=3 stages_cpu=4
+NPU:   avg=105.28 us  min=101.63 us  max=110.50 us
+CPU:   avg=276.28 us  min=124.63 us  max=572.85 us
+Total: avg=381.57 us  min=235.09 us  max=674.48 us
+[RESULT] impl=r3/rader_psm_xs N=2187 tile=352 npu_us=105.28 cpu_us=276.28 total_us=381.57 min_us=235.09 max_us=674.48 stages_npu=3 stages_cpu=4
 ================================================================
 [VERIFY] impl=r3/rader_psm_xs N=2187 tile=352 status=PASS mismatches=0/2187 err_ratio=0.000000 tol=1.0e-03 max_abs=1.879e-05 max_rel=3.312e-05
 [PLAN  ] stages_npu=3 stages_cpu=4 (the leading 4 stage(s) have t below the 32-byte DataCopy floor and run on the host)
